@@ -647,91 +647,179 @@ const midiType Spirited_Away[] =
 
 const uint16_t SPIRITED_AWAY_LEN = sizeof(Spirited_Away) / sizeof(midiType);
 
+/* ───────────────────── 高音简短旋律（蜂鸣器听起来更清晰） ───────────────────── */
+/* 音符范围 C5~C7 (523~2093 Hz)，避开了人耳不敏感的过低频率 */
+const midiType Jingle_High[] =
+{
+    {0x90, 84, 120},   // C6  (1047 Hz)
+    {0x90, 88, 120},   // E6  (1319 Hz)
+    {0x90, 91, 120},   // G6  (1568 Hz)
+    {0x90, 96, 350},   // C7  (2093 Hz) — 保持
+
+    {0x90, 91, 120},   // G6
+    {0x90, 88, 120},   // E6
+    {0x90, 84, 120},   // C6
+    {0x90, 79, 350},   // G5  (784 Hz) — 结束
+
+    /* 第二段：快速上行 */
+    {0x90, 81, 100},   // A5  (880 Hz)
+    {0x90, 83, 100},   // B5  (988 Hz)
+    {0x90, 84, 100},   // C6
+    {0x90, 86, 100},   // D6  (1175 Hz)
+    {0x90, 88, 100},   // E6
+    {0x90, 91, 100},   // G6
+    {0x90, 96, 500},   // C7  — 长结束音
+};
+
+const uint16_t JINGLE_HIGH_LEN = sizeof(Jingle_High) / sizeof(midiType);
+
 /* ───────────────────── 软件PWM播放 (legato 连奏) ───────────────────── */
+/* BUZZER_BSRR/BRR 直写宏（定义在非阻塞区上面，全局可用） */
+#define BUZZER_SET()   (BUZZER_GPIO_Port->BSRR = BUZZER_Pin)
+#define BUZZER_RESET() (BUZZER_GPIO_Port->BRR  = BUZZER_Pin)
+
 /**
- * @brief  在任务中阻塞播放乐曲
+ * @brief  在任务中阻塞播放乐曲（旧版，建议改用非阻塞 API）
  * @param  mid      歌曲数组
  * @param  len      总事件数
  * @param  tick_ms  每个 tick 对应的毫秒数 (推荐 1~2)
- *
- * @note   0x90 = 切换频率 (连续播放, 不中断)
- *         0x80 = 保持当前频率继续播放 (只等时间, 不关声音)
- *         首个事件如果是 0x80 且从未收到过 0x90, 则是前奏静音
- *
- *         原版硬件 PWM 代码中 HAL_TIM_PWM_Stop 误用了 htim3 (电机),
- *         导致蜂鸣器从来不会被关停, 旋律以 legato 方式连续播出.
- *         此处软件实现复刻该行为: 声音持续, 仅在 0x90 时切换频率.
  */
 void Music_Play(const midiType *mid, uint16_t len, uint32_t tick_ms)
 {
-    uint32_t cur_half_us = 0;          /* 0 = 静音; >0 = 当前方波半周期(us) */
+    uint32_t cur_half_us = 0;
 
-    for (uint16_t i = 1; i < len; i++)
+    for (uint16_t i = 0; i < len; i++)
     {
         uint32_t dur_ms = (uint32_t)mid[i].tick * tick_ms;
 
         if (mid[i].onoff == 0x90)
         {
-            /* 切换音符 → 更新频率, 声音持续不中断 */
             uint16_t freq = midiFreq_table[mid[i].freq];
             cur_half_us = (freq > 0) ? (500000u / freq) : 0;
         }
-        /* else 0x80: 保持当前频率, 继续播放 */
 
         if (cur_half_us > 0)
         {
-            /* ── 软件产生方波, 持续 dur_ms ── */
             uint32_t t_start = HAL_GetTick();
             while ((HAL_GetTick() - t_start) < dur_ms)
             {
-                HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_SET);
+                BUZZER_SET();
                 tim1_delay_us(cur_half_us);
-                HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+                BUZZER_RESET();
                 tim1_delay_us(cur_half_us);
             }
         }
         else
         {
-            /* ── 静音, 让出 CPU ── */
-            HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+            BUZZER_RESET();
             osDelay(dur_ms);
         }
     }
 
-    /* 播完拉低 */
-    HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+    BUZZER_RESET();
 }
 
-/* ───────────────────── 非阻塞音乐状态机 ───────────────────── */
+/* ───────────────────── 单音脉冲提示音（固定频率，无音调变化） ──── */
+/* MIDI note 79 = G5 = 784 Hz，避开对寻迹的干扰
+ * freq=0 表示静音 */
+const midiType Tone_Pulse[] = {
+    {0x90, 79, 150},
+    {0x90, 0,  150},
+    {0x90, 79, 150},
+    {0x90, 0,  150},
+    {0x90, 79, 150},
+    {0x90, 0,  500},
+};
+
+const uint16_t TONE_PULSE_LEN = sizeof(Tone_Pulse) / sizeof(midiType);
+
+/* ───────────────────── 非阻塞硬件PWM播放 ───────────────────── */
 /**
- * 原理：不用阻塞延时，而是用 tim1_get_us() 查询时间戳，
- *       加上 catch-up 算法补偿轮询间隔内的翻转次数，保证平均频率正确。
- *       每次调用立即返回，不阻塞其他任务。
+ * 使用 TIM2_CH1 硬件 PWM（已重映射至 PA15）产生方波，
+ * CPU 只在换音符时写入 ARR/CCR1，方波由定时器自主产生。
+ * 不阻塞，音质干净。
  */
+
 static struct {
     bool            active;
+    bool            loop;
     const midiType *mid;
     uint16_t        len;
     uint16_t        idx;
     uint32_t        tick_ms;
     uint32_t        note_start_tick;   /* HAL_GetTick 音符起始时间 */
-    uint32_t        half_us;           /* 半周期 μs, 0=静音 */
-    uint32_t        last_toggle_us;    /* TIM1 上次翻转时间戳 */
-    uint8_t         pin_state;         /* 当前引脚电平 */
+    uint16_t        last_freq_hz;      /* 避免重复写相同频率 */
 } music_nb = {0};
 
-void Music_Play_Start(const midiType *mid, uint16_t len, uint32_t tick_ms)
+/* ── TIM2 硬件 PWM 频率写入 ── */
+static void music_set_freq(uint16_t freq_hz)
 {
-    music_nb.active = true;
-    music_nb.mid = mid;
-    music_nb.len = len;
-    music_nb.tick_ms = tick_ms;
-    music_nb.idx = 0;
-    music_nb.half_us = 0;
-    music_nb.pin_state = 0;
+    if (freq_hz == 0)
+    {
+        TIM2->CCR1 = 0;             /* 零占空比 = 静音 */
+        return;
+    }
+
+    /* TIM2 时钟 = 72MHz / 72 = 1MHz
+     * 50% 方波: 半周期 = 1/(2*f) 秒
+     * ARR = 半周期对应的 timer tick 数 = 1,000,000 / (2*f) */
+    uint32_t period = 1000000u / (2u * freq_hz);
+    if (period < 2)     period = 2;
+    if (period > 65535) period = 65535;
+
+    TIM2->ARR  = period - 1;
+    TIM2->CCR1 = period / 2;            /* 50% 占空比 */
+
+    /* 强制更新：立即加载 ARR/CCR1 影子寄存器，重置 CNT，避免波形毛刺 */
+    TIM2->EGR |= TIM_EGR_UG;
+}
+
+/* ── 初始化硬件 PWM（只执行一次） ── */
+static void music_hw_init(void)
+{
+    static bool initialized = false;
+    if (initialized) return;
+    initialized = true;
+
+    /* PA15 从 GPIO_Output 改为复用推挽输出 (TIM2_CH1) */
+    GPIO_InitTypeDef gpio = {0};
+    gpio.Pin    = BUZZER_Pin;
+    gpio.Mode   = GPIO_MODE_AF_PP;
+    gpio.Speed  = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(BUZZER_GPIO_Port, &gpio);
+
+    /* 配置 TIM2_CH1 PWM */
+    TIM_OC_InitTypeDef oc = {0};
+    oc.OCMode       = TIM_OCMODE_PWM1;
+    oc.Pulse        = 0;
+    oc.OCPolarity   = TIM_OCPOLARITY_HIGH;
+    oc.OCFastMode   = TIM_OCFAST_DISABLE;
+    HAL_TIM_PWM_ConfigChannel(&htim2, &oc, TIM_CHANNEL_1);
+
+    /* 启动 CH1 输出 */
+    HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
+}
+
+void Music_Play_Start(const midiType *mid, uint16_t len, uint32_t tick_ms, bool loop)
+{
+    music_hw_init();
+
+    music_nb.active      = true;
+    music_nb.loop        = loop;
+    music_nb.mid         = mid;
+    music_nb.len         = len;
+    music_nb.tick_ms     = tick_ms;
+    music_nb.idx         = 0;
     music_nb.note_start_tick = HAL_GetTick();
-    music_nb.last_toggle_us = tim1_get_us();
-    HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+    music_nb.last_freq_hz = 0;
+
+    /* 设置首个音符 */
+    if (len > 0)
+    {
+        uint16_t freq = (mid[0].freq < 128) ? midiFreq_table[mid[0].freq] : 0;
+        music_set_freq(freq);
+        music_nb.last_freq_hz = freq;
+    }
 }
 
 bool Music_Play_Update(void)
@@ -742,46 +830,39 @@ bool Music_Play_Update(void)
     const midiType *evt = &music_nb.mid[music_nb.idx];
     uint32_t dur_ms = (uint32_t)evt->tick * music_nb.tick_ms;
 
-    /* 1. 检查当前音符是否播完 */
+    /* 当前音符播完 → 播放下一个 */
     if ((HAL_GetTick() - music_nb.note_start_tick) >= dur_ms)
     {
         music_nb.idx++;
         if (music_nb.idx >= music_nb.len)
         {
+            if (music_nb.loop)
+            {
+                music_nb.idx = 0;
+                music_nb.note_start_tick = HAL_GetTick();
+                uint16_t freq = (music_nb.mid[0].freq < 128)
+                                ? midiFreq_table[music_nb.mid[0].freq] : 0;
+                music_set_freq(freq);
+                music_nb.last_freq_hz = freq;
+                return true;
+            }
             music_nb.active = false;
-            HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+            TIM2->CCR1 = 0;
             return false;
         }
 
         evt = &music_nb.mid[music_nb.idx];
         if (evt->onoff == 0x90)
         {
-            uint16_t freq = midiFreq_table[evt->freq];
-            music_nb.half_us = (freq > 0) ? (500000u / freq) : 0;
+            uint16_t freq = (evt->freq < 128) ? midiFreq_table[evt->freq] : 0;
+            if (freq != music_nb.last_freq_hz)
+            {
+                music_set_freq(freq);
+                music_nb.last_freq_hz = freq;
+            }
         }
-        /* 0x80: 保持当前频率不变 */
 
         music_nb.note_start_tick = HAL_GetTick();
-        music_nb.last_toggle_us = tim1_get_us();
-    }
-
-    /* 2. 非阻塞方波：用 TIM1 时间戳 catch-up 计算应翻转次数 */
-    if (music_nb.half_us > 0)
-    {
-        uint32_t now_us = tim1_get_us();
-        uint32_t elapsed = now_us - music_nb.last_toggle_us;
-
-        if (elapsed >= music_nb.half_us)
-        {
-            uint32_t toggles = elapsed / music_nb.half_us;
-            music_nb.last_toggle_us += toggles * music_nb.half_us;
-
-            if (toggles & 1)                /* 奇数次翻转改变电平 */
-                music_nb.pin_state ^= 1;
-
-            HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin,
-                              music_nb.pin_state ? GPIO_PIN_SET : GPIO_PIN_RESET);
-        }
     }
 
     return true;
@@ -790,7 +871,7 @@ bool Music_Play_Update(void)
 void Music_Play_Stop(void)
 {
     music_nb.active = false;
-    HAL_GPIO_WritePin(BUZZER_GPIO_Port, BUZZER_Pin, GPIO_PIN_RESET);
+    TIM2->CCR1 = 0;
 }
 
 bool Music_Play_IsPlaying(void)

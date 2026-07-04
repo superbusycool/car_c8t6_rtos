@@ -107,11 +107,11 @@ void MX_FREERTOS_Init(void) {
 
   /* Create the thread(s) */
   /* definition and creation of sensor */
-  osThreadDef(sensor, Start_sensor, osPriorityAboveNormal, 0, 128);
+  osThreadDef(sensor, Start_sensor, osPriorityNormal, 0, 128);
   sensorHandle = osThreadCreate(osThread(sensor), NULL);
 
   /* definition and creation of chassis_task */
-  osThreadDef(chassis_task, Start_chassis, osPriorityNormal, 0, 128);
+  osThreadDef(chassis_task, Start_chassis, osPriorityAboveNormal, 0, 128);
   chassis_taskHandle = osThreadCreate(osThread(chassis_task), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
@@ -186,6 +186,8 @@ static uint32_t detect_all_black_ms = 0;        /* 全黑识别消抖时间戳 *
 #define DETECT_ALL_BLACK_DEBOUNCE_MS  20        /* 全黑需稳定持续 20ms 才认为有效 */
 bool car_stop_flag;
 
+static float Battery_Vol;
+
 volatile int left_speed = 0;
 volatile int right_speed = 0;
 /************************************/
@@ -205,20 +207,18 @@ __weak void Start_sensor(void const * argument)
   for(;;)
   {
       Key_Update();
-      /* ---- SR04 超声波测距 ---- */
-      distance = SR04_Measure();
-      /*************寻迹ADC采样****************/
-      HAL_ADC_Start_DMA(&hadc1,(uint32_t *)ADC_Value,5);
-      Detection_val_calc(ADC_Value);
+
       /* 首次 move_start_flag == 1 时启动非阻塞音乐 */
       if(move_start_flag == 1 && !music_triggered){
           music_triggered = true;
-          Music_Play_Start(Spirited_Away, SPIRITED_AWAY_LEN, 1);
+          Music_Play_Start(Jingle_High, JINGLE_HIGH_LEN, 1, true);
       }
 
       /* 非阻塞音乐更新（每 loop 调一次，不忙等，不阻塞其他任务） */
       Music_Play_Update();
-
+      if(Battery_Vol < 1.5){
+//          Battery_Alarming();
+      }
     osDelay(1);
   }
   /* USER CODE END Start_sensor */
@@ -236,17 +236,25 @@ __weak void Start_chassis(void const * argument)
   /* USER CODE BEGIN Start_chassis */
     pid_init(&track_pid);
     target_value = 0.0f;
-    Basic_vel = 50.0f;
+    Basic_vel = 45.0f;
     Key_Init();
     __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, 60);//开启循迹模块
+    OLED_ShowNum(1,1,11011,4);
   /* Infinite loop */
   for(;;)
   {
-//      /* ---- SR04 超声波测距 ---- */
-//      distance = SR04_Measure();
-//      /*************寻迹ADC采样****************/
-//      HAL_ADC_Start_DMA(&hadc1,(uint32_t *)ADC_Value,5);
-//      Detection_val_calc(ADC_Value);
+      /* ---- SR04 超声波测距 ---- */
+      distance = SR04_Measure();
+      /*************寻迹ADC采样****************/
+      HAL_ADC_Start_DMA(&hadc1,(uint32_t *)ADC_Value,5);
+      Detection_val_calc(ADC_Value);
+
+//      /* OLED 每 2s 刷新一次（DWT 计时） */
+//      static float oled_last_refresh_ms = 0;
+//      if(dwt_get_time_ms() - oled_last_refresh_ms >= 2000.0f){
+//          OLED_ShowNum(1,1,Key1.debounce_counter,1);
+//          oled_last_refresh_ms = dwt_get_time_ms();
+//      }
 
       if(Key1.state == KEY_PRESSED && move_start_flag == 0){/*开始循迹*/
           move_start_flag = 1;
@@ -264,7 +272,6 @@ __weak void Start_chassis(void const * argument)
       }
 
 
-//      OLED_ShowNum(1,1,obstacle_finish_flag,1);
       if(obstacle_flag == 0){
           if(car_stop_flag == 0){
               if(move_start_flag == 1 ){

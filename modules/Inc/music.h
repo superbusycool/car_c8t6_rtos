@@ -19,11 +19,17 @@ typedef struct
 extern const midiType Spirited_Away[];
 extern const uint16_t SPIRITED_AWAY_LEN;
 
+extern const midiType Jingle_High[];
+extern const uint16_t JINGLE_HIGH_LEN;
+
+extern const midiType Tone_Pulse[];
+extern const uint16_t TONE_PULSE_LEN;
+
 /* 阻塞播放（旧，不推荐用于多任务环境） */
 void Music_Play(const midiType *mid, uint16_t len, uint32_t tick_ms);
 
 /* ──────────────── 非阻塞播放 API ──────────────── */
-void Music_Play_Start(const midiType *mid, uint16_t len, uint32_t tick_ms);
+void Music_Play_Start(const midiType *mid, uint16_t len, uint32_t tick_ms, bool loop);
 bool Music_Play_Update(void);
 void Music_Play_Stop(void);
 bool Music_Play_IsPlaying(void);
