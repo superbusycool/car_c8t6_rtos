@@ -18,7 +18,6 @@
 /* USER CODE END Header */
 
 /* Includes ------------------------------------------------------------------*/
-#include <stdlib.h>
 #include "FreeRTOS.h"
 #include "task.h"
 #include "main.h"
@@ -29,6 +28,7 @@
 #include "module.h"
 #include "tim.h"
 #include "adc.h"
+#include <stdlib.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -111,7 +111,7 @@ void MX_FREERTOS_Init(void) {
   sensorHandle = osThreadCreate(osThread(sensor), NULL);
 
   /* definition and creation of chassis_task */
-  osThreadDef(chassis_task, Start_chassis, osPriorityAboveNormal, 0, 128);
+  osThreadDef(chassis_task, Start_chassis, osPriorityNormal, 0, 128);
   chassis_taskHandle = osThreadCreate(osThread(chassis_task), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
@@ -187,9 +187,13 @@ static uint32_t detect_all_black_ms = 0;        /* 全黑识别消抖时间戳 *
 bool car_stop_flag;
 
 static float Battery_Vol;
-
+static unsigned char nrf_status;
 volatile int left_speed = 0;
 volatile int right_speed = 0;
+
+/************some functions*******************/
+// #define USE_PLAYMUSIC
+/********************************************/
 /************************************/
 /**
 * @brief Function implementing the sensor thread.
@@ -203,22 +207,29 @@ __weak void Start_sensor(void const * argument)
     static bool music_triggered = false;     /* 确保 Music_Play_Start 只调一次 */
     Key_Init();
     __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, 60);//开启循迹模块
+    nrf_status = NRF24L01_Check();
+    TX_Mode();
   /* Infinite loop */
   for(;;)
   {
       Key_Update();
 
+
+#ifdef USE_PLAYMUSIC
+
       /* 首次 move_start_flag == 1 时启动非阻塞音乐 */
       if(move_start_flag == 1 && !music_triggered){
-          music_triggered = true;
-          Music_Play_Start(Jingle_High, JINGLE_HIGH_LEN, 1, true);
-      }
+           music_triggered = true;
+           Music_Play_Start(Jingle_High, JINGLE_HIGH_LEN, 1, true);
+       }
 
       /* 非阻塞音乐更新（每 loop 调一次，不忙等，不阻塞其他任务） */
       Music_Play_Update();
       if(Battery_Vol < 1.5){
 //          Battery_Alarming();
       }
+#endif
+
     osDelay(1);
   }
   /* USER CODE END Start_sensor */
@@ -294,6 +305,7 @@ __weak void Start_chassis(void const * argument)
 
           obstacle_avoid();
       }
+      Car_move(0);
 
     osDelay(1);
   }

@@ -82,6 +82,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj.d"
   "CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj"
   "CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj.d"
+  "CMakeFiles/car_project1.elf.dir/modules/Src/NRF24L01P.c.obj"
+  "CMakeFiles/car_project1.elf.dir/modules/Src/NRF24L01P.c.obj.d"
   "CMakeFiles/car_project1.elf.dir/modules/Src/SR04.c.obj"
   "CMakeFiles/car_project1.elf.dir/modules/Src/SR04.c.obj.d"
   "CMakeFiles/car_project1.elf.dir/modules/Src/dwt.c.obj"

@@ -13,5 +13,6 @@
 #include "SR04.h"
 #include "music.h"
 #include "led.h"
+#include "NRF24L01P.h"
 
 #endif //CAR_PROJECT1_MODULE_H

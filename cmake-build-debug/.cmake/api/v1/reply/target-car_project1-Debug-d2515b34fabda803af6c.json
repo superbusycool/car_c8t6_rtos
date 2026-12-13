@@ -2,7 +2,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "car_project1.elf"
+			"path" : "car_project1"
 		}
 	],
 	"backtrace" : 1,
@@ -151,43 +151,43 @@
 			[
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Core/Inc"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Core/Inc"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/modules/Inc"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/modules/Inc"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/modules/Src"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/modules/Src"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/CMSIS/Device/ST/STM32F1xx/Include"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/CMSIS/Device/ST/STM32F1xx/Include"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/CMSIS/Include"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/CMSIS/Include"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/include"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/include"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
 				}
 			],
 			"language" : "C",
@@ -242,7 +242,6 @@
 				128,
 				129,
 				130,
-				144,
 				145,
 				146,
 				147,
@@ -250,7 +249,9 @@
 				149,
 				150,
 				151,
-				152
+				152,
+				153,
+				154
 			]
 		},
 		{
@@ -323,43 +324,43 @@
 			[
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Core/Inc"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Core/Inc"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/modules/Inc"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/modules/Inc"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/modules/Src"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/modules/Src"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/STM32F1xx_HAL_Driver/Inc"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/CMSIS/Device/ST/STM32F1xx/Include"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/CMSIS/Device/ST/STM32F1xx/Include"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Drivers/CMSIS/Include"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Drivers/CMSIS/Include"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/include"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/include"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "D:/car_project_1/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
+					"path" : "D:/car_2026_11_30/car_c8t6_rtos/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3"
 				}
 			],
 			"language" : "ASM",
@@ -369,7 +370,7 @@
 			]
 		}
 	],
-	"id" : "car_project1.elf::@6890427a1f51a3e7e1df",
+	"id" : "car_project1::@6890427a1f51a3e7e1df",
 	"link" : 
 	{
 		"commandFragments" : 
@@ -384,7 +385,7 @@
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "-Wl,-gc-sections,--print-memory-usage,-Map=D:/car_project_1/car_c8t6_rtos/cmake-build-debug/car_project1.map",
+				"fragment" : "-Wl,-gc-sections,--print-memory-usage,-Map=D:/car_2026_11_30/car_c8t6_rtos/cmake-build-debug/car_project1.map",
 				"role" : "flags"
 			},
 			{
@@ -409,14 +410,14 @@
 			},
 			{
 				"backtrace" : 4,
-				"fragment" : "D:/car_project_1/car_c8t6_rtos/STM32F103C8TX_FLASH.ld",
+				"fragment" : "D:/car_2026_11_30/car_c8t6_rtos/STM32F103C8TX_FLASH.ld",
 				"role" : "flags"
 			}
 		],
 		"language" : "C"
 	},
-	"name" : "car_project1.elf",
-	"nameOnDisk" : "car_project1.elf",
+	"name" : "car_project1",
+	"nameOnDisk" : "car_project1",
 	"paths" : 
 	{
 		"build" : ".",
@@ -526,7 +527,8 @@
 				140,
 				141,
 				142,
-				143
+				143,
+				144
 			]
 		},
 		{
@@ -574,7 +576,6 @@
 				128,
 				129,
 				130,
-				144,
 				145,
 				146,
 				147,
@@ -582,7 +583,9 @@
 				149,
 				150,
 				151,
-				152
+				152,
+				153,
+				154
 			]
 		},
 		{
@@ -593,7 +596,7 @@
 				28,
 				50,
 				84,
-				153
+				155
 			]
 		}
 	],
@@ -1298,6 +1301,11 @@
 		},
 		{
 			"backtrace" : 1,
+			"path" : "modules/Inc/NRF24L01P.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
 			"path" : "modules/Inc/SR04.h",
 			"sourceGroupIndex" : 0
 		},
@@ -1360,6 +1368,12 @@
 			"backtrace" : 1,
 			"path" : "modules/Inc/track.h",
 			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "modules/Src/NRF24L01P.c",
+			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,

@@ -56,10 +56,10 @@ RM = "C:\Program Files\JetBrains\CLion 2023.2.2\bin\cmake\win\x64\bin\cmake.exe"
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = D:\car_project_1\car_c8t6_rtos
+CMAKE_SOURCE_DIR = D:\car_2026_11_30\car_c8t6_rtos
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = D:\car_project_1\car_c8t6_rtos\cmake-build-debug
+CMAKE_BINARY_DIR = D:\car_2026_11_30\car_c8t6_rtos\cmake-build-debug
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -86,9 +86,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start D:\car_project_1\car_c8t6_rtos\cmake-build-debug\CMakeFiles D:\car_project_1\car_c8t6_rtos\cmake-build-debug\\CMakeFiles\progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\car_2026_11_30\car_c8t6_rtos\cmake-build-debug\CMakeFiles D:\car_2026_11_30\car_c8t6_rtos\cmake-build-debug\\CMakeFiles\progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start D:\car_project_1\car_c8t6_rtos\cmake-build-debug\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\car_2026_11_30\car_c8t6_rtos\cmake-build-debug\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -116,24 +116,24 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named car_project1.elf
+# Target rules for targets named car_project1
 
 # Build rule for target.
-car_project1.elf: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 car_project1.elf
-.PHONY : car_project1.elf
+car_project1: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 car_project1
+.PHONY : car_project1
 
 # fast build rule for target.
-car_project1.elf/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/build
-.PHONY : car_project1.elf/fast
+car_project1/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/build
+.PHONY : car_project1/fast
 
 Core/Src/adc.obj: Core/Src/adc.c.obj
 .PHONY : Core/Src/adc.obj
 
 # target to build an object file
 Core/Src/adc.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/adc.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/adc.c.obj
 .PHONY : Core/Src/adc.c.obj
 
 Core/Src/adc.i: Core/Src/adc.c.i
@@ -141,7 +141,7 @@ Core/Src/adc.i: Core/Src/adc.c.i
 
 # target to preprocess a source file
 Core/Src/adc.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/adc.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/adc.c.i
 .PHONY : Core/Src/adc.c.i
 
 Core/Src/adc.s: Core/Src/adc.c.s
@@ -149,7 +149,7 @@ Core/Src/adc.s: Core/Src/adc.c.s
 
 # target to generate assembly for a file
 Core/Src/adc.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/adc.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/adc.c.s
 .PHONY : Core/Src/adc.c.s
 
 Core/Src/dma.obj: Core/Src/dma.c.obj
@@ -157,7 +157,7 @@ Core/Src/dma.obj: Core/Src/dma.c.obj
 
 # target to build an object file
 Core/Src/dma.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/dma.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/dma.c.obj
 .PHONY : Core/Src/dma.c.obj
 
 Core/Src/dma.i: Core/Src/dma.c.i
@@ -165,7 +165,7 @@ Core/Src/dma.i: Core/Src/dma.c.i
 
 # target to preprocess a source file
 Core/Src/dma.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/dma.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/dma.c.i
 .PHONY : Core/Src/dma.c.i
 
 Core/Src/dma.s: Core/Src/dma.c.s
@@ -173,7 +173,7 @@ Core/Src/dma.s: Core/Src/dma.c.s
 
 # target to generate assembly for a file
 Core/Src/dma.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/dma.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/dma.c.s
 .PHONY : Core/Src/dma.c.s
 
 Core/Src/freertos.obj: Core/Src/freertos.c.obj
@@ -181,7 +181,7 @@ Core/Src/freertos.obj: Core/Src/freertos.c.obj
 
 # target to build an object file
 Core/Src/freertos.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/freertos.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/freertos.c.obj
 .PHONY : Core/Src/freertos.c.obj
 
 Core/Src/freertos.i: Core/Src/freertos.c.i
@@ -189,7 +189,7 @@ Core/Src/freertos.i: Core/Src/freertos.c.i
 
 # target to preprocess a source file
 Core/Src/freertos.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/freertos.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/freertos.c.i
 .PHONY : Core/Src/freertos.c.i
 
 Core/Src/freertos.s: Core/Src/freertos.c.s
@@ -197,7 +197,7 @@ Core/Src/freertos.s: Core/Src/freertos.c.s
 
 # target to generate assembly for a file
 Core/Src/freertos.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/freertos.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/freertos.c.s
 .PHONY : Core/Src/freertos.c.s
 
 Core/Src/gpio.obj: Core/Src/gpio.c.obj
@@ -205,7 +205,7 @@ Core/Src/gpio.obj: Core/Src/gpio.c.obj
 
 # target to build an object file
 Core/Src/gpio.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/gpio.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/gpio.c.obj
 .PHONY : Core/Src/gpio.c.obj
 
 Core/Src/gpio.i: Core/Src/gpio.c.i
@@ -213,7 +213,7 @@ Core/Src/gpio.i: Core/Src/gpio.c.i
 
 # target to preprocess a source file
 Core/Src/gpio.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/gpio.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/gpio.c.i
 .PHONY : Core/Src/gpio.c.i
 
 Core/Src/gpio.s: Core/Src/gpio.c.s
@@ -221,7 +221,7 @@ Core/Src/gpio.s: Core/Src/gpio.c.s
 
 # target to generate assembly for a file
 Core/Src/gpio.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/gpio.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/gpio.c.s
 .PHONY : Core/Src/gpio.c.s
 
 Core/Src/main.obj: Core/Src/main.c.obj
@@ -229,7 +229,7 @@ Core/Src/main.obj: Core/Src/main.c.obj
 
 # target to build an object file
 Core/Src/main.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/main.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/main.c.obj
 .PHONY : Core/Src/main.c.obj
 
 Core/Src/main.i: Core/Src/main.c.i
@@ -237,7 +237,7 @@ Core/Src/main.i: Core/Src/main.c.i
 
 # target to preprocess a source file
 Core/Src/main.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/main.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/main.c.i
 .PHONY : Core/Src/main.c.i
 
 Core/Src/main.s: Core/Src/main.c.s
@@ -245,7 +245,7 @@ Core/Src/main.s: Core/Src/main.c.s
 
 # target to generate assembly for a file
 Core/Src/main.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/main.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/main.c.s
 .PHONY : Core/Src/main.c.s
 
 Core/Src/spi.obj: Core/Src/spi.c.obj
@@ -253,7 +253,7 @@ Core/Src/spi.obj: Core/Src/spi.c.obj
 
 # target to build an object file
 Core/Src/spi.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/spi.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/spi.c.obj
 .PHONY : Core/Src/spi.c.obj
 
 Core/Src/spi.i: Core/Src/spi.c.i
@@ -261,7 +261,7 @@ Core/Src/spi.i: Core/Src/spi.c.i
 
 # target to preprocess a source file
 Core/Src/spi.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/spi.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/spi.c.i
 .PHONY : Core/Src/spi.c.i
 
 Core/Src/spi.s: Core/Src/spi.c.s
@@ -269,7 +269,7 @@ Core/Src/spi.s: Core/Src/spi.c.s
 
 # target to generate assembly for a file
 Core/Src/spi.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/spi.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/spi.c.s
 .PHONY : Core/Src/spi.c.s
 
 Core/Src/stm32f1xx_hal_msp.obj: Core/Src/stm32f1xx_hal_msp.c.obj
@@ -277,7 +277,7 @@ Core/Src/stm32f1xx_hal_msp.obj: Core/Src/stm32f1xx_hal_msp.c.obj
 
 # target to build an object file
 Core/Src/stm32f1xx_hal_msp.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_hal_msp.c.obj
 .PHONY : Core/Src/stm32f1xx_hal_msp.c.obj
 
 Core/Src/stm32f1xx_hal_msp.i: Core/Src/stm32f1xx_hal_msp.c.i
@@ -285,7 +285,7 @@ Core/Src/stm32f1xx_hal_msp.i: Core/Src/stm32f1xx_hal_msp.c.i
 
 # target to preprocess a source file
 Core/Src/stm32f1xx_hal_msp.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_hal_msp.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_hal_msp.c.i
 .PHONY : Core/Src/stm32f1xx_hal_msp.c.i
 
 Core/Src/stm32f1xx_hal_msp.s: Core/Src/stm32f1xx_hal_msp.c.s
@@ -293,7 +293,7 @@ Core/Src/stm32f1xx_hal_msp.s: Core/Src/stm32f1xx_hal_msp.c.s
 
 # target to generate assembly for a file
 Core/Src/stm32f1xx_hal_msp.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_hal_msp.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_hal_msp.c.s
 .PHONY : Core/Src/stm32f1xx_hal_msp.c.s
 
 Core/Src/stm32f1xx_hal_timebase_tim.obj: Core/Src/stm32f1xx_hal_timebase_tim.c.obj
@@ -301,7 +301,7 @@ Core/Src/stm32f1xx_hal_timebase_tim.obj: Core/Src/stm32f1xx_hal_timebase_tim.c.o
 
 # target to build an object file
 Core/Src/stm32f1xx_hal_timebase_tim.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.obj
 .PHONY : Core/Src/stm32f1xx_hal_timebase_tim.c.obj
 
 Core/Src/stm32f1xx_hal_timebase_tim.i: Core/Src/stm32f1xx_hal_timebase_tim.c.i
@@ -309,7 +309,7 @@ Core/Src/stm32f1xx_hal_timebase_tim.i: Core/Src/stm32f1xx_hal_timebase_tim.c.i
 
 # target to preprocess a source file
 Core/Src/stm32f1xx_hal_timebase_tim.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.i
 .PHONY : Core/Src/stm32f1xx_hal_timebase_tim.c.i
 
 Core/Src/stm32f1xx_hal_timebase_tim.s: Core/Src/stm32f1xx_hal_timebase_tim.c.s
@@ -317,7 +317,7 @@ Core/Src/stm32f1xx_hal_timebase_tim.s: Core/Src/stm32f1xx_hal_timebase_tim.c.s
 
 # target to generate assembly for a file
 Core/Src/stm32f1xx_hal_timebase_tim.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.s
 .PHONY : Core/Src/stm32f1xx_hal_timebase_tim.c.s
 
 Core/Src/stm32f1xx_it.obj: Core/Src/stm32f1xx_it.c.obj
@@ -325,7 +325,7 @@ Core/Src/stm32f1xx_it.obj: Core/Src/stm32f1xx_it.c.obj
 
 # target to build an object file
 Core/Src/stm32f1xx_it.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_it.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_it.c.obj
 .PHONY : Core/Src/stm32f1xx_it.c.obj
 
 Core/Src/stm32f1xx_it.i: Core/Src/stm32f1xx_it.c.i
@@ -333,7 +333,7 @@ Core/Src/stm32f1xx_it.i: Core/Src/stm32f1xx_it.c.i
 
 # target to preprocess a source file
 Core/Src/stm32f1xx_it.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_it.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_it.c.i
 .PHONY : Core/Src/stm32f1xx_it.c.i
 
 Core/Src/stm32f1xx_it.s: Core/Src/stm32f1xx_it.c.s
@@ -341,7 +341,7 @@ Core/Src/stm32f1xx_it.s: Core/Src/stm32f1xx_it.c.s
 
 # target to generate assembly for a file
 Core/Src/stm32f1xx_it.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/stm32f1xx_it.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/stm32f1xx_it.c.s
 .PHONY : Core/Src/stm32f1xx_it.c.s
 
 Core/Src/syscalls.obj: Core/Src/syscalls.c.obj
@@ -349,7 +349,7 @@ Core/Src/syscalls.obj: Core/Src/syscalls.c.obj
 
 # target to build an object file
 Core/Src/syscalls.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/syscalls.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/syscalls.c.obj
 .PHONY : Core/Src/syscalls.c.obj
 
 Core/Src/syscalls.i: Core/Src/syscalls.c.i
@@ -357,7 +357,7 @@ Core/Src/syscalls.i: Core/Src/syscalls.c.i
 
 # target to preprocess a source file
 Core/Src/syscalls.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/syscalls.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/syscalls.c.i
 .PHONY : Core/Src/syscalls.c.i
 
 Core/Src/syscalls.s: Core/Src/syscalls.c.s
@@ -365,7 +365,7 @@ Core/Src/syscalls.s: Core/Src/syscalls.c.s
 
 # target to generate assembly for a file
 Core/Src/syscalls.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/syscalls.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/syscalls.c.s
 .PHONY : Core/Src/syscalls.c.s
 
 Core/Src/sysmem.obj: Core/Src/sysmem.c.obj
@@ -373,7 +373,7 @@ Core/Src/sysmem.obj: Core/Src/sysmem.c.obj
 
 # target to build an object file
 Core/Src/sysmem.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/sysmem.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/sysmem.c.obj
 .PHONY : Core/Src/sysmem.c.obj
 
 Core/Src/sysmem.i: Core/Src/sysmem.c.i
@@ -381,7 +381,7 @@ Core/Src/sysmem.i: Core/Src/sysmem.c.i
 
 # target to preprocess a source file
 Core/Src/sysmem.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/sysmem.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/sysmem.c.i
 .PHONY : Core/Src/sysmem.c.i
 
 Core/Src/sysmem.s: Core/Src/sysmem.c.s
@@ -389,7 +389,7 @@ Core/Src/sysmem.s: Core/Src/sysmem.c.s
 
 # target to generate assembly for a file
 Core/Src/sysmem.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/sysmem.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/sysmem.c.s
 .PHONY : Core/Src/sysmem.c.s
 
 Core/Src/system_stm32f1xx.obj: Core/Src/system_stm32f1xx.c.obj
@@ -397,7 +397,7 @@ Core/Src/system_stm32f1xx.obj: Core/Src/system_stm32f1xx.c.obj
 
 # target to build an object file
 Core/Src/system_stm32f1xx.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/system_stm32f1xx.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/system_stm32f1xx.c.obj
 .PHONY : Core/Src/system_stm32f1xx.c.obj
 
 Core/Src/system_stm32f1xx.i: Core/Src/system_stm32f1xx.c.i
@@ -405,7 +405,7 @@ Core/Src/system_stm32f1xx.i: Core/Src/system_stm32f1xx.c.i
 
 # target to preprocess a source file
 Core/Src/system_stm32f1xx.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/system_stm32f1xx.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/system_stm32f1xx.c.i
 .PHONY : Core/Src/system_stm32f1xx.c.i
 
 Core/Src/system_stm32f1xx.s: Core/Src/system_stm32f1xx.c.s
@@ -413,7 +413,7 @@ Core/Src/system_stm32f1xx.s: Core/Src/system_stm32f1xx.c.s
 
 # target to generate assembly for a file
 Core/Src/system_stm32f1xx.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/system_stm32f1xx.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/system_stm32f1xx.c.s
 .PHONY : Core/Src/system_stm32f1xx.c.s
 
 Core/Src/tim.obj: Core/Src/tim.c.obj
@@ -421,7 +421,7 @@ Core/Src/tim.obj: Core/Src/tim.c.obj
 
 # target to build an object file
 Core/Src/tim.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/tim.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/tim.c.obj
 .PHONY : Core/Src/tim.c.obj
 
 Core/Src/tim.i: Core/Src/tim.c.i
@@ -429,7 +429,7 @@ Core/Src/tim.i: Core/Src/tim.c.i
 
 # target to preprocess a source file
 Core/Src/tim.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/tim.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/tim.c.i
 .PHONY : Core/Src/tim.c.i
 
 Core/Src/tim.s: Core/Src/tim.c.s
@@ -437,7 +437,7 @@ Core/Src/tim.s: Core/Src/tim.c.s
 
 # target to generate assembly for a file
 Core/Src/tim.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/tim.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/tim.c.s
 .PHONY : Core/Src/tim.c.s
 
 Core/Src/usart.obj: Core/Src/usart.c.obj
@@ -445,7 +445,7 @@ Core/Src/usart.obj: Core/Src/usart.c.obj
 
 # target to build an object file
 Core/Src/usart.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/usart.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/usart.c.obj
 .PHONY : Core/Src/usart.c.obj
 
 Core/Src/usart.i: Core/Src/usart.c.i
@@ -453,7 +453,7 @@ Core/Src/usart.i: Core/Src/usart.c.i
 
 # target to preprocess a source file
 Core/Src/usart.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/usart.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/usart.c.i
 .PHONY : Core/Src/usart.c.i
 
 Core/Src/usart.s: Core/Src/usart.c.s
@@ -461,7 +461,7 @@ Core/Src/usart.s: Core/Src/usart.c.s
 
 # target to generate assembly for a file
 Core/Src/usart.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Src/usart.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Src/usart.c.s
 .PHONY : Core/Src/usart.c.s
 
 Core/Startup/startup_stm32f103c8tx.obj: Core/Startup/startup_stm32f103c8tx.s.obj
@@ -469,7 +469,7 @@ Core/Startup/startup_stm32f103c8tx.obj: Core/Startup/startup_stm32f103c8tx.s.obj
 
 # target to build an object file
 Core/Startup/startup_stm32f103c8tx.s.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Core/Startup/startup_stm32f103c8tx.s.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Core/Startup/startup_stm32f103c8tx.s.obj
 .PHONY : Core/Startup/startup_stm32f103c8tx.s.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
@@ -477,7 +477,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.obj: Drivers/STM32F1xx_HAL_Driver
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.i
@@ -485,7 +485,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.i: Drivers/STM32F1xx_HAL_Driver/S
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.s
@@ -493,7 +493,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.s: Drivers/STM32F1xx_HAL_Driver/S
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
@@ -501,7 +501,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.obj: Drivers/STM32F1xx_HAL_Dr
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.i
@@ -509,7 +509,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.i: Drivers/STM32F1xx_HAL_Driv
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.s
@@ -517,7 +517,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.s: Drivers/STM32F1xx_HAL_Driv
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.obj
@@ -525,7 +525,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.obj: Drivers/STM32F1xx_HAL
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.i
@@ -533,7 +533,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.i: Drivers/STM32F1xx_HAL_D
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.s
@@ -541,7 +541,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.s: Drivers/STM32F1xx_HAL_D
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
@@ -549,7 +549,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.obj: Drivers/STM32F1xx_HAL
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.i
@@ -557,7 +557,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.i: Drivers/STM32F1xx_HAL_D
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.s
@@ -565,7 +565,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.s: Drivers/STM32F1xx_HAL_D
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj
@@ -573,7 +573,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.obj: Drivers/STM32F1xx_HAL_Dr
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.i
@@ -581,7 +581,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.i: Drivers/STM32F1xx_HAL_Driv
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.s
@@ -589,7 +589,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.s: Drivers/STM32F1xx_HAL_Driv
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj
@@ -597,7 +597,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.obj: Drivers/STM32F1xx_HAL_D
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.i
@@ -605,7 +605,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.i: Drivers/STM32F1xx_HAL_Dri
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.s
@@ -613,7 +613,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.s: Drivers/STM32F1xx_HAL_Dri
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj
@@ -621,7 +621,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.obj: Drivers/STM32F1xx_HAL_
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.i
@@ -629,7 +629,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.i: Drivers/STM32F1xx_HAL_Dr
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.s
@@ -637,7 +637,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.s: Drivers/STM32F1xx_HAL_Dr
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj
@@ -645,7 +645,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.obj: Drivers/STM32F1xx_H
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.i
@@ -653,7 +653,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.i: Drivers/STM32F1xx_HAL
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.s
@@ -661,7 +661,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.s: Drivers/STM32F1xx_HAL
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
@@ -669,7 +669,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.obj: Drivers/STM32F1xx_HAL_D
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.i
@@ -677,7 +677,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.i: Drivers/STM32F1xx_HAL_Dri
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.s
@@ -685,7 +685,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.s: Drivers/STM32F1xx_HAL_Dri
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj
@@ -693,7 +693,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.obj: Drivers/STM32F1xx_HA
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.i
@@ -701,7 +701,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.i: Drivers/STM32F1xx_HAL_
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.s
@@ -709,7 +709,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.s: Drivers/STM32F1xx_HAL_
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj
@@ -717,7 +717,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.obj: Drivers/STM32F1xx_HAL_Dr
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.i
@@ -725,7 +725,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.i: Drivers/STM32F1xx_HAL_Driv
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.s
@@ -733,7 +733,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.s: Drivers/STM32F1xx_HAL_Driv
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
@@ -741,7 +741,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.obj: Drivers/STM32F1xx_HAL_Dr
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.i
@@ -749,7 +749,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.i: Drivers/STM32F1xx_HAL_Driv
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.s
@@ -757,7 +757,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.s: Drivers/STM32F1xx_HAL_Driv
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
@@ -765,7 +765,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.obj: Drivers/STM32F1xx_HAL
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.i
@@ -773,7 +773,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.i: Drivers/STM32F1xx_HAL_D
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.s
@@ -781,7 +781,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.s: Drivers/STM32F1xx_HAL_D
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.obj
@@ -789,7 +789,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.obj: Drivers/STM32F1xx_HAL_Dr
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.i
@@ -797,7 +797,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.i: Drivers/STM32F1xx_HAL_Driv
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.s
@@ -805,7 +805,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.s: Drivers/STM32F1xx_HAL_Driv
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
@@ -813,7 +813,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.obj: Drivers/STM32F1xx_HAL_Dr
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.i
@@ -821,7 +821,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.i: Drivers/STM32F1xx_HAL_Driv
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.s
@@ -829,7 +829,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.s: Drivers/STM32F1xx_HAL_Driv
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
@@ -837,7 +837,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.obj: Drivers/STM32F1xx_HAL
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.i
@@ -845,7 +845,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.i: Drivers/STM32F1xx_HAL_D
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.s
@@ -853,7 +853,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.s: Drivers/STM32F1xx_HAL_D
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.s
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.obj: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
@@ -861,7 +861,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.obj: Drivers/STM32F1xx_HAL_D
 
 # target to build an object file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.i: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.i
@@ -869,7 +869,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.i: Drivers/STM32F1xx_HAL_Dri
 
 # target to preprocess a source file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.i
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.i
 
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.s: Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.s
@@ -877,7 +877,7 @@ Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.s: Drivers/STM32F1xx_HAL_Dri
 
 # target to generate assembly for a file
 Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.s
 .PHONY : Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.obj: Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
@@ -885,7 +885,7 @@ Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.obj: Middlewares/Thi
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.i: Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.i
@@ -893,7 +893,7 @@ Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.i: Middlewares/Third
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.s: Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.s
@@ -901,7 +901,7 @@ Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.s: Middlewares/Third
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/croutine.obj: Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj
@@ -909,7 +909,7 @@ Middlewares/Third_Party/FreeRTOS/Source/croutine.obj: Middlewares/Third_Party/Fr
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/croutine.i: Middlewares/Third_Party/FreeRTOS/Source/croutine.c.i
@@ -917,7 +917,7 @@ Middlewares/Third_Party/FreeRTOS/Source/croutine.i: Middlewares/Third_Party/Free
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/croutine.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/croutine.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/croutine.s: Middlewares/Third_Party/FreeRTOS/Source/croutine.c.s
@@ -925,7 +925,7 @@ Middlewares/Third_Party/FreeRTOS/Source/croutine.s: Middlewares/Third_Party/Free
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/croutine.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/croutine.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/event_groups.obj: Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj
@@ -933,7 +933,7 @@ Middlewares/Third_Party/FreeRTOS/Source/event_groups.obj: Middlewares/Third_Part
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/event_groups.i: Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.i
@@ -941,7 +941,7 @@ Middlewares/Third_Party/FreeRTOS/Source/event_groups.i: Middlewares/Third_Party/
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/event_groups.s: Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.s
@@ -949,7 +949,7 @@ Middlewares/Third_Party/FreeRTOS/Source/event_groups.s: Middlewares/Third_Party/
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/list.obj: Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
@@ -957,7 +957,7 @@ Middlewares/Third_Party/FreeRTOS/Source/list.obj: Middlewares/Third_Party/FreeRT
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/list.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/list.i: Middlewares/Third_Party/FreeRTOS/Source/list.c.i
@@ -965,7 +965,7 @@ Middlewares/Third_Party/FreeRTOS/Source/list.i: Middlewares/Third_Party/FreeRTOS
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/list.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/list.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/list.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/list.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/list.s: Middlewares/Third_Party/FreeRTOS/Source/list.c.s
@@ -973,7 +973,7 @@ Middlewares/Third_Party/FreeRTOS/Source/list.s: Middlewares/Third_Party/FreeRTOS
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/list.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/list.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/list.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/list.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.obj: Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj
@@ -981,7 +981,7 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.obj: Middlewar
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.i: Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.i
@@ -989,7 +989,7 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.i: Middlewares
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.s: Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.s
@@ -997,7 +997,7 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.s: Middlewares
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.obj: Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
@@ -1005,7 +1005,7 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.obj: Middlewares
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.i: Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.i
@@ -1013,7 +1013,7 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.i: Middlewares/T
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.s: Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.s
@@ -1021,7 +1021,7 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.s: Middlewares/T
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/queue.obj: Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
@@ -1029,7 +1029,7 @@ Middlewares/Third_Party/FreeRTOS/Source/queue.obj: Middlewares/Third_Party/FreeR
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/queue.i: Middlewares/Third_Party/FreeRTOS/Source/queue.c.i
@@ -1037,7 +1037,7 @@ Middlewares/Third_Party/FreeRTOS/Source/queue.i: Middlewares/Third_Party/FreeRTO
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/queue.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/queue.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/queue.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/queue.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/queue.s: Middlewares/Third_Party/FreeRTOS/Source/queue.c.s
@@ -1045,7 +1045,7 @@ Middlewares/Third_Party/FreeRTOS/Source/queue.s: Middlewares/Third_Party/FreeRTO
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/queue.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/queue.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/queue.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/queue.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.obj: Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj
@@ -1053,7 +1053,7 @@ Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.obj: Middlewares/Third_Par
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.i: Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.i
@@ -1061,7 +1061,7 @@ Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.i: Middlewares/Third_Party
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.s: Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.s
@@ -1069,7 +1069,7 @@ Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.s: Middlewares/Third_Party
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/tasks.obj: Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
@@ -1077,7 +1077,7 @@ Middlewares/Third_Party/FreeRTOS/Source/tasks.obj: Middlewares/Third_Party/FreeR
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/tasks.i: Middlewares/Third_Party/FreeRTOS/Source/tasks.c.i
@@ -1085,7 +1085,7 @@ Middlewares/Third_Party/FreeRTOS/Source/tasks.i: Middlewares/Third_Party/FreeRTO
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/tasks.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/tasks.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/tasks.s: Middlewares/Third_Party/FreeRTOS/Source/tasks.c.s
@@ -1093,7 +1093,7 @@ Middlewares/Third_Party/FreeRTOS/Source/tasks.s: Middlewares/Third_Party/FreeRTO
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/tasks.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/tasks.c.s
 
 Middlewares/Third_Party/FreeRTOS/Source/timers.obj: Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
@@ -1101,7 +1101,7 @@ Middlewares/Third_Party/FreeRTOS/Source/timers.obj: Middlewares/Third_Party/Free
 
 # target to build an object file
 Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj
 
 Middlewares/Third_Party/FreeRTOS/Source/timers.i: Middlewares/Third_Party/FreeRTOS/Source/timers.c.i
@@ -1109,7 +1109,7 @@ Middlewares/Third_Party/FreeRTOS/Source/timers.i: Middlewares/Third_Party/FreeRT
 
 # target to preprocess a source file
 Middlewares/Third_Party/FreeRTOS/Source/timers.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.i
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/timers.c.i
 
 Middlewares/Third_Party/FreeRTOS/Source/timers.s: Middlewares/Third_Party/FreeRTOS/Source/timers.c.s
@@ -1117,15 +1117,39 @@ Middlewares/Third_Party/FreeRTOS/Source/timers.s: Middlewares/Third_Party/FreeRT
 
 # target to generate assembly for a file
 Middlewares/Third_Party/FreeRTOS/Source/timers.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/Middlewares/Third_Party/FreeRTOS/Source/timers.c.s
 .PHONY : Middlewares/Third_Party/FreeRTOS/Source/timers.c.s
+
+modules/Src/NRF24L01P.obj: modules/Src/NRF24L01P.c.obj
+.PHONY : modules/Src/NRF24L01P.obj
+
+# target to build an object file
+modules/Src/NRF24L01P.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/NRF24L01P.c.obj
+.PHONY : modules/Src/NRF24L01P.c.obj
+
+modules/Src/NRF24L01P.i: modules/Src/NRF24L01P.c.i
+.PHONY : modules/Src/NRF24L01P.i
+
+# target to preprocess a source file
+modules/Src/NRF24L01P.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/NRF24L01P.c.i
+.PHONY : modules/Src/NRF24L01P.c.i
+
+modules/Src/NRF24L01P.s: modules/Src/NRF24L01P.c.s
+.PHONY : modules/Src/NRF24L01P.s
+
+# target to generate assembly for a file
+modules/Src/NRF24L01P.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/NRF24L01P.c.s
+.PHONY : modules/Src/NRF24L01P.c.s
 
 modules/Src/SR04.obj: modules/Src/SR04.c.obj
 .PHONY : modules/Src/SR04.obj
 
 # target to build an object file
 modules/Src/SR04.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/SR04.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/SR04.c.obj
 .PHONY : modules/Src/SR04.c.obj
 
 modules/Src/SR04.i: modules/Src/SR04.c.i
@@ -1133,7 +1157,7 @@ modules/Src/SR04.i: modules/Src/SR04.c.i
 
 # target to preprocess a source file
 modules/Src/SR04.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/SR04.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/SR04.c.i
 .PHONY : modules/Src/SR04.c.i
 
 modules/Src/SR04.s: modules/Src/SR04.c.s
@@ -1141,7 +1165,7 @@ modules/Src/SR04.s: modules/Src/SR04.c.s
 
 # target to generate assembly for a file
 modules/Src/SR04.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/SR04.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/SR04.c.s
 .PHONY : modules/Src/SR04.c.s
 
 modules/Src/dwt.obj: modules/Src/dwt.c.obj
@@ -1149,7 +1173,7 @@ modules/Src/dwt.obj: modules/Src/dwt.c.obj
 
 # target to build an object file
 modules/Src/dwt.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/dwt.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/dwt.c.obj
 .PHONY : modules/Src/dwt.c.obj
 
 modules/Src/dwt.i: modules/Src/dwt.c.i
@@ -1157,7 +1181,7 @@ modules/Src/dwt.i: modules/Src/dwt.c.i
 
 # target to preprocess a source file
 modules/Src/dwt.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/dwt.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/dwt.c.i
 .PHONY : modules/Src/dwt.c.i
 
 modules/Src/dwt.s: modules/Src/dwt.c.s
@@ -1165,7 +1189,7 @@ modules/Src/dwt.s: modules/Src/dwt.c.s
 
 # target to generate assembly for a file
 modules/Src/dwt.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/dwt.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/dwt.c.s
 .PHONY : modules/Src/dwt.c.s
 
 modules/Src/key.obj: modules/Src/key.c.obj
@@ -1173,7 +1197,7 @@ modules/Src/key.obj: modules/Src/key.c.obj
 
 # target to build an object file
 modules/Src/key.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/key.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/key.c.obj
 .PHONY : modules/Src/key.c.obj
 
 modules/Src/key.i: modules/Src/key.c.i
@@ -1181,7 +1205,7 @@ modules/Src/key.i: modules/Src/key.c.i
 
 # target to preprocess a source file
 modules/Src/key.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/key.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/key.c.i
 .PHONY : modules/Src/key.c.i
 
 modules/Src/key.s: modules/Src/key.c.s
@@ -1189,7 +1213,7 @@ modules/Src/key.s: modules/Src/key.c.s
 
 # target to generate assembly for a file
 modules/Src/key.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/key.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/key.c.s
 .PHONY : modules/Src/key.c.s
 
 modules/Src/led.obj: modules/Src/led.c.obj
@@ -1197,7 +1221,7 @@ modules/Src/led.obj: modules/Src/led.c.obj
 
 # target to build an object file
 modules/Src/led.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/led.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/led.c.obj
 .PHONY : modules/Src/led.c.obj
 
 modules/Src/led.i: modules/Src/led.c.i
@@ -1205,7 +1229,7 @@ modules/Src/led.i: modules/Src/led.c.i
 
 # target to preprocess a source file
 modules/Src/led.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/led.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/led.c.i
 .PHONY : modules/Src/led.c.i
 
 modules/Src/led.s: modules/Src/led.c.s
@@ -1213,7 +1237,7 @@ modules/Src/led.s: modules/Src/led.c.s
 
 # target to generate assembly for a file
 modules/Src/led.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/led.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/led.c.s
 .PHONY : modules/Src/led.c.s
 
 modules/Src/motor.obj: modules/Src/motor.c.obj
@@ -1221,7 +1245,7 @@ modules/Src/motor.obj: modules/Src/motor.c.obj
 
 # target to build an object file
 modules/Src/motor.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/motor.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/motor.c.obj
 .PHONY : modules/Src/motor.c.obj
 
 modules/Src/motor.i: modules/Src/motor.c.i
@@ -1229,7 +1253,7 @@ modules/Src/motor.i: modules/Src/motor.c.i
 
 # target to preprocess a source file
 modules/Src/motor.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/motor.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/motor.c.i
 .PHONY : modules/Src/motor.c.i
 
 modules/Src/motor.s: modules/Src/motor.c.s
@@ -1237,7 +1261,7 @@ modules/Src/motor.s: modules/Src/motor.c.s
 
 # target to generate assembly for a file
 modules/Src/motor.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/motor.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/motor.c.s
 .PHONY : modules/Src/motor.c.s
 
 modules/Src/music.obj: modules/Src/music.c.obj
@@ -1245,7 +1269,7 @@ modules/Src/music.obj: modules/Src/music.c.obj
 
 # target to build an object file
 modules/Src/music.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/music.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/music.c.obj
 .PHONY : modules/Src/music.c.obj
 
 modules/Src/music.i: modules/Src/music.c.i
@@ -1253,7 +1277,7 @@ modules/Src/music.i: modules/Src/music.c.i
 
 # target to preprocess a source file
 modules/Src/music.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/music.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/music.c.i
 .PHONY : modules/Src/music.c.i
 
 modules/Src/music.s: modules/Src/music.c.s
@@ -1261,7 +1285,7 @@ modules/Src/music.s: modules/Src/music.c.s
 
 # target to generate assembly for a file
 modules/Src/music.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/music.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/music.c.s
 .PHONY : modules/Src/music.c.s
 
 modules/Src/oled.obj: modules/Src/oled.c.obj
@@ -1269,7 +1293,7 @@ modules/Src/oled.obj: modules/Src/oled.c.obj
 
 # target to build an object file
 modules/Src/oled.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/oled.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/oled.c.obj
 .PHONY : modules/Src/oled.c.obj
 
 modules/Src/oled.i: modules/Src/oled.c.i
@@ -1277,7 +1301,7 @@ modules/Src/oled.i: modules/Src/oled.c.i
 
 # target to preprocess a source file
 modules/Src/oled.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/oled.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/oled.c.i
 .PHONY : modules/Src/oled.c.i
 
 modules/Src/oled.s: modules/Src/oled.c.s
@@ -1285,7 +1309,7 @@ modules/Src/oled.s: modules/Src/oled.c.s
 
 # target to generate assembly for a file
 modules/Src/oled.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/oled.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/oled.c.s
 .PHONY : modules/Src/oled.c.s
 
 modules/Src/pid.obj: modules/Src/pid.c.obj
@@ -1293,7 +1317,7 @@ modules/Src/pid.obj: modules/Src/pid.c.obj
 
 # target to build an object file
 modules/Src/pid.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/pid.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/pid.c.obj
 .PHONY : modules/Src/pid.c.obj
 
 modules/Src/pid.i: modules/Src/pid.c.i
@@ -1301,7 +1325,7 @@ modules/Src/pid.i: modules/Src/pid.c.i
 
 # target to preprocess a source file
 modules/Src/pid.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/pid.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/pid.c.i
 .PHONY : modules/Src/pid.c.i
 
 modules/Src/pid.s: modules/Src/pid.c.s
@@ -1309,7 +1333,7 @@ modules/Src/pid.s: modules/Src/pid.c.s
 
 # target to generate assembly for a file
 modules/Src/pid.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/pid.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/pid.c.s
 .PHONY : modules/Src/pid.c.s
 
 modules/Src/track.obj: modules/Src/track.c.obj
@@ -1317,7 +1341,7 @@ modules/Src/track.obj: modules/Src/track.c.obj
 
 # target to build an object file
 modules/Src/track.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/track.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/track.c.obj
 .PHONY : modules/Src/track.c.obj
 
 modules/Src/track.i: modules/Src/track.c.i
@@ -1325,7 +1349,7 @@ modules/Src/track.i: modules/Src/track.c.i
 
 # target to preprocess a source file
 modules/Src/track.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/track.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/track.c.i
 .PHONY : modules/Src/track.c.i
 
 modules/Src/track.s: modules/Src/track.c.s
@@ -1333,7 +1357,7 @@ modules/Src/track.s: modules/Src/track.c.s
 
 # target to generate assembly for a file
 modules/Src/track.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.elf.dir\build.make CMakeFiles/car_project1.elf.dir/modules/Src/track.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\car_project1.dir\build.make CMakeFiles/car_project1.dir/modules/Src/track.c.s
 .PHONY : modules/Src/track.c.s
 
 # Help Target
@@ -1344,7 +1368,7 @@ help:
 	@echo ... depend
 	@echo ... edit_cache
 	@echo ... rebuild_cache
-	@echo ... car_project1.elf
+	@echo ... car_project1
 	@echo ... Core/Src/adc.obj
 	@echo ... Core/Src/adc.i
 	@echo ... Core/Src/adc.s
@@ -1469,6 +1493,9 @@ help:
 	@echo ... Middlewares/Third_Party/FreeRTOS/Source/timers.obj
 	@echo ... Middlewares/Third_Party/FreeRTOS/Source/timers.i
 	@echo ... Middlewares/Third_Party/FreeRTOS/Source/timers.s
+	@echo ... modules/Src/NRF24L01P.obj
+	@echo ... modules/Src/NRF24L01P.i
+	@echo ... modules/Src/NRF24L01P.s
 	@echo ... modules/Src/SR04.obj
 	@echo ... modules/Src/SR04.i
 	@echo ... modules/Src/SR04.s

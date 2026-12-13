@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build (Debug)",
+            "type": "cmake",
+            "command": "build",
+            "preset": "Debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash (ST-Link CLI)",
+            "type": "shell",
+            "command": "\"C:/Program Files (x86)/STMicroelectronics/STM32 ST-LINK Utility/ST-LINK Utility/ST-LINK_CLI.exe\"",
+            "args": [
+                "-c", "SWD",
+                "-P", "${workspaceFolder}/build/Debug/car_project1.hex",
+                "-V", "after_programming",
+                "-Rst"
+            ],
+            "dependsOn": "Build (Debug)",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
