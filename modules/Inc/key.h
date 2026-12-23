@@ -23,11 +23,9 @@ typedef struct {
     uint8_t debounce_counter;   //消抖计数器
 } Key_Info;
 
-// 全局按键对象
-extern Key_Info Key1;
 
 // 函数声明
-void Key_Init(void);
-void Key_Update(void);
-int8_t Key_GetNum(void);
+void Key_Init(Key_Info *Key);
+void Key_Update(Key_Info *Key);
+int8_t Key_GetNum(Key_Info *Key);
 #endif //CAR_PROJECT1_KEY_H

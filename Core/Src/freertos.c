@@ -191,6 +191,9 @@ static unsigned char nrf_status;
 volatile int left_speed = 0;
 volatile int right_speed = 0;
 
+// 按键对象初始化
+static Key_Info Key1 ;
+
 /************some functions*******************/
 // #define USE_PLAYMUSIC
 /********************************************/
@@ -205,14 +208,13 @@ __weak void Start_sensor(void const * argument)
 {
   /* USER CODE BEGIN Start_sensor */
     static bool music_triggered = false;     /* 确保 Music_Play_Start 只调一次 */
-    Key_Init();
     __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, 60);//开启循迹模块
     nrf_status = NRF24L01_Check();
     TX_Mode();
   /* Infinite loop */
   for(;;)
   {
-      Key_Update();
+      Key_Update(&Key1);
 
 
 #ifdef USE_PLAYMUSIC
@@ -248,9 +250,9 @@ __weak void Start_chassis(void const * argument)
     pid_init(&track_pid);
     target_value = 0.0f;
     Basic_vel = 45.0f;
-    Key_Init();
+    Key_Init(&Key1);
     __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, 60);//开启循迹模块
-    OLED_ShowNum(1,1,11011,4);
+    // OLED_ShowNum(1,1,11011,4);
   /* Infinite loop */
   for(;;)
   {
@@ -270,6 +272,7 @@ __weak void Start_chassis(void const * argument)
       if(Key1.state == KEY_PRESSED && move_start_flag == 0){/*开始循迹*/
           move_start_flag = 1;
       }
+      move_start_flag = 1;
 
       if(abs(distance - DISTANCE_TARGET) < 4){
           distance_cnt++;
@@ -305,7 +308,7 @@ __weak void Start_chassis(void const * argument)
 
           obstacle_avoid();
       }
-      Car_move(0);
+      Car_move(45);
 
     osDelay(1);
   }
