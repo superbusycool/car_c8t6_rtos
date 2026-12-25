@@ -5,6 +5,7 @@
 #ifndef CAR_PROJECT1_NRF24L01P_H
 #define CAR_PROJECT1_NRF24L01P_H
 #include "main.h"
+#include <stdbool.h>
 
 //NRF24L01 驱动函数
 /****************************************************************************************************/
@@ -22,8 +23,8 @@
 //bit4:中断MAX_RT(达到最大重发次数中断)使能;bit5:中断TX_DS使能;bit6:中断RX_DR使能
 #define EN_AA           0x01  //使能自动应答功能  bit0~5,对应通道0~5
 #define EN_RXADDR       0x02  //接收地址允许,bit0~5,对应通道0~5
-#define SETUP_AW        0x03  //设置地址宽度(所有数据通道):bit1,0:00,3字节;01,4字节;02,5字节;
-#define SETUP_RETR      0x04  //建立自动重发;bit3:0,自动重发计数器;bit7:4,自动重发延时 250*x+86us
+#define SETUP_AW        0x03  //设置地址宽度(所有数据通道):bit1,0:01,3字节;10,4字节;11,5字节;
+#define SETUP_RETR      0x04  //建立自动重发;bit3:0,自动重发计数器;bit7:4,自动重发延时 250*(x+1)us
 #define RF_CH           0x05  //RF通道,bit6:0,工作通道频率;
 #define RF_SETUP        0x06  //RF寄存器;bit3:传输速率(0:1Mbps,1:2Mbps);bit2:1,发射功率;bit0:低噪声放大器增益
 #define STATUS          0x07  //状态寄存器;bit0:TX FIFO满标志;bit3:1,接收数据通道号(最大:6);bit4,达到最多次重发
@@ -59,27 +60,15 @@
 #define Clr_NRF24L01_CSN     HAL_GPIO_WritePin(CSN_GPIO_Port, CSN_Pin, GPIO_PIN_RESET)
 #define Set_NRF24L01_CSN     HAL_GPIO_WritePin(CSN_GPIO_Port, CSN_Pin, GPIO_PIN_SET)
 
-//NRF2401_IRQ数据输入
-#define READ_NRF24L01_IRQ   HAL_GPIO_ReadPin(IRQ_GPIO_Port, IRQ_Pin)
+#define NRF_ADDR_WIDTH  5U
+#define RX_PLOAD_WIDTH  1U  // 固定收发一个字节，最低位为启动标志
 
-//NRF24L01发送接收数据宽度定义
-#define TX_ADR_WIDTH    5                               //5字节的地址宽度
-#define RX_ADR_WIDTH    5                               //5字节的地址宽度
-#define TX_PLOAD_WIDTH  32                              //32字节的用户数据宽度
-#define RX_PLOAD_WIDTH  32                              //32字节的用户数据宽度
-#define MAX_TIME_INTO_IDEL		10						//进入IDEL模式，最大时间，单位：S
-extern 	unsigned char idel_mode_flag;
-extern 	unsigned char mode_time_counter;
-
-void NRF24L01_Init(void);                                //NRF24l01初始化
-void RX_Mode(void);                                      //配置为接收模式
-void TX_Mode(void);                                      //配置为发送模式
-unsigned char NRF24L01_Write_Buf(unsigned char regaddr, unsigned char *pBuf, unsigned char datalen); //写数据区
-unsigned char NRF24L01_Read_Buf(unsigned char regaddr, unsigned char *pBuf, unsigned char datalen);  //读数据区
-unsigned char NRF24L01_Read_Reg(unsigned char regaddr);		                 //读寄存器
-unsigned char NRF24L01_Write_Reg(unsigned char regaddr, unsigned char data);              //写寄存器
-unsigned char NRF24L01_Check(void);                                 //检查NRF24L01是否在位
-unsigned char NRF24L01_TxPacket(unsigned char *txbuf);                         //发送一个包的数据
-unsigned char NRF24L01_RxPacket(unsigned char *rxbuf);                         //接收一个包的数据
+/* 由 sensor 任务独占，初始化及发送过程中会调用 osDelay。 */
+bool NRF24L01_Init(void);
+uint8_t NRF24L01_GetError(void);  // 仅读取内存中的诊断值，不访问 SPI
+bool RX_Mode(const uint8_t address[NRF_ADDR_WIDTH]);
+bool TX_Mode(const uint8_t address[NRF_ADDR_WIDTH]);
+bool NRF24L01_TxPacket(uint8_t value);    // 收到硬件 ACK 才返回 true
+bool NRF24L01_RxPacket(uint8_t *value);   // 读到一个字节才返回 true
 
 #endif //CAR_PROJECT1_NRF24L01P_H

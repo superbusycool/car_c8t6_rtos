@@ -26,9 +26,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "module.h"
+#include "relay.h"
 #include "tim.h"
 #include "adc.h"
-#include <stdlib.h>
+#include "track.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -38,7 +39,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define START_CHASSIS_SIGNAL  0x01
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -60,6 +61,7 @@ osThreadId chassis_taskHandle;
 
 void Start_sensor(void const * argument);
 void Start_chassis(void const * argument);
+static void Start_display(void const *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -111,314 +113,209 @@ void MX_FREERTOS_Init(void) {
   sensorHandle = osThreadCreate(osThread(sensor), NULL);
 
   /* definition and creation of chassis_task */
-  osThreadDef(chassis_task, Start_chassis, osPriorityNormal, 0, 128);
+  osThreadDef(chassis_task, Start_chassis, osPriorityAboveNormal, 0, 128);
   chassis_taskHandle = osThreadCreate(osThread(chassis_task), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
-  /* add threads, ... */
+  osThreadDef(display, Start_display, osPriorityBelowNormal, 0, 128);
+  if (osThreadCreate(osThread(display), NULL) == NULL) Error_Handler();
   /* USER CODE END RTOS_THREADS */
 
 }
 
 /* USER CODE BEGIN Header_Start_sensor */
-/***********value define*************************/
-static uint16_t ADC_Value[5];/*循迹模块adc采样*/
-static uint16_t distance;/*测距距离*/
-static float Basic_vel;
+static const float Basic_vel = 45.0f;
+PID_HandleTypeDef track_pid;
+static uint8_t detect_current;
+static uint16_t distance;
+static uint8_t distance_cnt;
+static uint32_t obstacle_start_ms, obstacle_finish_ms, chassis_start_ms;
+static bool obstacle_flag, obstacle_finish_flag, car_stop_flag;
+static bool stop_candidate, adc_started;
 
-// 全局PID句柄（用于循迹转向控制）
-PID_HandleTypeDef track_pid = {0};
-static uint8_t detect_current;/*每路是否识别到黑线*/
-bool detect_detect_lost;
+#define TURN1_MS         400U
+#define TURN2_MS        1200U
+#define STRAIGHT_MS     1600U
 
+volatile int left_speed, right_speed;
+volatile uint32_t track_period_us, track_process_us, track_max_period_us;
+volatile bool track_adc_fault;
 
-static float detect_value_current;/*由寻迹模块得到的权重*/
-static float detect_value_current_last;
-static uint8_t track_status_worse;
-static float target_value;/*设置的目标值*/
+static void update_chassis(uint32_t now);
 
-void Detection_val_calc(uint16_t* adc_value);/*计算寻迹权重*/
-
-/*权重从左到右 : -4 -1 0 1 4*/
-#define ADC_HRESHOLD_VALUE_MID 1600//1620  //判断是否寻到线的ADC阈值
-#define ADC_HRESHOLD_VALUE_OUT2 1600//1620  //判断是否寻到线的ADC阈值
-#define ADC_HRESHOLD_VALUE_OUT1 1600//1620  //判断是否寻到线的ADC阈值
-
-#define ADC_OUT2_VALUE  6.0f   //对称最外侧的两个光电管寻到黑线
-#define ADC_OUT1_VALUE  4.0f   //对称次外侧的两个光电管寻到黑线
-#define ADC_MID_VALUE  0.0f     //中间寻到黑
-
-#define DISTANCE_TARGET  15 //避震距离
-static int distance_cnt;
-
-static float obstacle_start_ms;/*避障开始时间*/
-bool obstacle_turn1_flag;
-bool obstacle_turn2_flag;
-bool obstacle_turn3_flag;
-static float obstacle_turn1_delta_ms;
-#define OBSTACLE_TURN1_DELTA 400.0f   //0.5S
-
-static float obstacle_turn2_start_ms;
-static float obstacle_turn2_delta_ms;
-#define OBSTACLE_TURN2_DELTA 1200.0f  //0.5S
-
-static float obstacle_turn3_start_ms;
-static float obstacle_turn3_delta_ms;
-#define OBSTACLE_TURN3_DELTA 1600.0f   //0.5S
-
-static float obstacle_turn4_start_ms;
-static float obstacle_turn4_delta_ms;
-#define OBSTACLE_TURN4_DELTA 0.0f   //0.5S
-
-static float obstacle_finish_start_ms;
-static float obstacle_finish_delta_ms;
-
-bool obstacle_flag;
-bool obstacle_finish_flag;/*完成避障标志位,给后退用*/
-
-void obstacle_avoid(void);
-
-uint16_t ADC_NORMAL_VALUE = ADC_OUT2_VALUE+ADC_OUT1_VALUE;
-
-bool move_start_flag;/*开始循迹标志位*/
-static int move_stop_flag;/*开始循迹标志位*/
-static uint32_t detect_all_black_ms = 0;        /* 全黑识别消抖时间戳 */
-#define DETECT_ALL_BLACK_DEBOUNCE_MS  20        /* 全黑需稳定持续 20ms 才认为有效 */
-bool car_stop_flag;
-
-static float Battery_Vol;
-static unsigned char nrf_status;
-volatile int left_speed = 0;
-volatile int right_speed = 0;
-
-// 按键对象初始化
-static Key_Info Key1 ;
-
-/************some functions*******************/
+static void Start_display(void const *argument)
+{
+    (void)argument;
+    static const uint8_t lines[5] = {1, 1, 2, 2, 3};
+    static const uint8_t columns[5] = {4, 12, 4, 12, 4};
+    uint16_t last[5] = {0xffff, 0xffff, 0xffff, 0xffff, 0xffff};
+    uint16_t values[5];
+    osDelay(100);
+    OLED_Init();
+    OLED_ShowString(1, 1, "A0:---- A1:----");
+    OLED_ShowString(2, 1, "A2:---- A3:----");
+    OLED_ShowString(3, 1, "A4:---- C0 E0 S0");
+    OLED_ShowString(4, 1, "R:-- N0000 I T00");
+    RelayDebug last_radio = {0};
+    bool radio_shown = false;
+    bool last_stop = false;
+    for (;;) {
+        if (Track_GetADC(values)) {
+            for (unsigned i = 0; i < 5; i++) {
+                if (values[i] != last[i]) {
+                    OLED_ShowNum(lines[i], columns[i], values[i], 4);
+                    last[i] = values[i];
+                }
+                osDelay(1);
+            }
+        }
+        RelayDebug radio;
+        Relay_GetDebug(&radio);
+        if (!radio_shown || radio.car_id != last_radio.car_id)
+            OLED_ShowNum(3, 10, radio.car_id, 1);
+        if (!radio_shown || radio.error != last_radio.error)
+            OLED_ShowNum(3, 13, radio.error, 1);
+        if (radio.has_rx && (!last_radio.has_rx || radio.last_rx != last_radio.last_rx))
+            OLED_ShowHexNum(4, 3, radio.last_rx, 2);
+        if (!radio_shown || radio.rx_count != last_radio.rx_count)
+            OLED_ShowNum(4, 7, radio.rx_count < 9999U ? radio.rx_count : 9999U, 4);
+        if (!radio_shown || radio.state != last_radio.state)
+            OLED_ShowChar(4, 12, radio.state);
+        if (!radio_shown || radio.attempts != last_radio.attempts)
+            OLED_ShowNum(4, 15, radio.attempts, 2);
+        last_radio = radio;
+        radio_shown = true;
+        bool stopped = car_stop_flag || track_adc_fault;
+        if (stopped != last_stop) {
+            OLED_ShowNum(3, 16, stopped, 1);
+            last_stop = stopped;
+        }
+        osDelay(200);
+    }
+}
 // #define USE_PLAYMUSIC
-/********************************************/
-/************************************/
-/**
-* @brief Function implementing the sensor thread.
-* @param argument: Not used
-* @retval None
-*/
 /* USER CODE END Header_Start_sensor */
-__weak void Start_sensor(void const * argument)
+
+__weak void Start_sensor(void const *argument)
 {
   /* USER CODE BEGIN Start_sensor */
-    static bool music_triggered = false;     /* 确保 Music_Play_Start 只调一次 */
-    __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, 60);//开启循迹模块
-    nrf_status = NRF24L01_Check();
-    TX_Mode();
-  /* Infinite loop */
-  for(;;)
-  {
-      Key_Update(&Key1);
-
-
+    (void)argument;
+    Relay_WaitForStart();
+    osSignalSet(chassis_taskHandle, START_CHASSIS_SIGNAL);
 #ifdef USE_PLAYMUSIC
-
-      /* 首次 move_start_flag == 1 时启动非阻塞音乐 */
-      if(move_start_flag == 1 && !music_triggered){
-           music_triggered = true;
-           Music_Play_Start(Jingle_High, JINGLE_HIGH_LEN, 1, true);
-       }
-
-      /* 非阻塞音乐更新（每 loop 调一次，不忙等，不阻塞其他任务） */
-      Music_Play_Update();
-      if(Battery_Vol < 1.5){
-//          Battery_Alarming();
-      }
+    Music_Play_Start(Jingle_High, JINGLE_HIGH_LEN, 1, true);
 #endif
-
-    osDelay(1);
-  }
+    for (;;) {
+        Relay_Update();
+        SR04_Update();
+#ifdef USE_PLAYMUSIC
+        Music_Play_Update();
+#endif
+        osDelay(1);
+    }
   /* USER CODE END Start_sensor */
 }
 
 /* USER CODE BEGIN Header_Start_chassis */
-/**
-* @brief Function implementing the chassis_task thread.
-* @param argument: Not used
-* @retval None
-*/
+/* DMA 数据通知唤醒高优先级底盘，OLED 和无线由其他任务处理。 */
 /* USER CODE END Header_Start_chassis */
-__weak void Start_chassis(void const * argument)
+__weak void Start_chassis(void const *argument)
 {
   /* USER CODE BEGIN Start_chassis */
+    (void)argument;
     pid_init(&track_pid);
-    target_value = 0.0f;
-    Basic_vel = 45.0f;
-    Key_Init(&Key1);
-    __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, 60);//开启循迹模块
-    // OLED_ShowNum(1,1,11011,4);
-  /* Infinite loop */
-  for(;;)
-  {
-      /* ---- SR04 超声波测距 ---- */
-      distance = SR04_Measure();
-      /*************寻迹ADC采样****************/
-      HAL_ADC_Start_DMA(&hadc1,(uint32_t *)ADC_Value,5);
-      Detection_val_calc(ADC_Value);
+    __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, 60);
+    Car_move(0);
+    adc_started = Track_Start(NULL);
+    while (osSignalWait(START_CHASSIS_SIGNAL, osWaitForever).status != osEventSignal) {
+    }
 
-//      /* OLED 每 2s 刷新一次（DWT 计时） */
-//      static float oled_last_refresh_ms = 0;
-//      if(dwt_get_time_ms() - oled_last_refresh_ms >= 2000.0f){
-//          OLED_ShowNum(1,1,Key1.debounce_counter,1);
-//          oled_last_refresh_ms = dwt_get_time_ms();
-//      }
-
-      if(Key1.state == KEY_PRESSED && move_start_flag == 0){/*开始循迹*/
-          move_start_flag = 1;
-      }
-      move_start_flag = 1;
-
-      if(abs(distance - DISTANCE_TARGET) < 4){
-          distance_cnt++;
-          if(distance_cnt > 4){
-              obstacle_flag = 1;//开始避障
-              obstacle_start_ms = dwt_get_time_ms() ;/*记录开始避障的时间戳*/
-              pid_clear(&track_pid);
-          }
-      }else{
-          distance_cnt = 0;
-      }
-
-
-      if(obstacle_flag == 0){
-          if(car_stop_flag == 0){
-              if(move_start_flag == 1 ){
-                  pid_calculate(&track_pid, detect_value_current);
-                  left_speed = (int)(Basic_vel + track_pid.output);
-                  right_speed = (int)(Basic_vel - track_pid.output);
-                  Car_direction_change(Basic_vel,left_speed,right_speed,(int)track_pid.output);
-              }
-
-              if(move_start_flag == 1 && detect_detect_lost == 1){
-                  Car_move(-45);
-              }
-              if(move_stop_flag > 3 ){
-                  car_stop_flag = 1;
-              }
-          }else{
-              Car_move(0);
-          }
-      }else{
-
-          obstacle_avoid();
-      }
-      Car_move(45);
-
-    osDelay(1);
-  }
+    chassis_start_ms = HAL_GetTick();
+    uint32_t previous = 0;
+    const uint32_t cycles_per_us = SystemCoreClock / 1000000U;
+    if (adc_started) {
+        Track_EnableControl(chassis_taskHandle);
+        while (Track_WaitFrame(&detect_current, &stop_candidate)) {
+            uint32_t begin = DWT->CYCCNT;
+            if (previous != 0) {
+                track_period_us = (begin - previous) / cycles_per_us;
+                if (track_period_us > track_max_period_us) track_max_period_us = track_period_us;
+            }
+            previous = begin;
+            update_chassis(HAL_GetTick());
+            track_process_us = (DWT->CYCCNT - begin) / cycles_per_us;
+        }
+    }
+    /* ADC 启动失败或约 5 ms 没有新数据，停车锁定。 */
+    track_adc_fault = true;
+    left_speed = right_speed = 0;
+    Car_move(0);
+    HAL_ADC_Stop_DMA(&hadc1);
+    for (;;) osDelay(1000);
   /* USER CODE END Start_chassis */
 }
 
-/* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
-void Detection_val_calc(uint16_t *adc_value)
+static void update_chassis(uint32_t now)
 {
-    /* === 1. 比较结果直接是 0/1，移位拼成 detect_current (无分支) ===
-     * 原来 5 个 if + OR，每个都有分支跳转，改为一条表达式完成
-     */
-    detect_current = ((adc_value[2] > ADC_HRESHOLD_VALUE_OUT2) << 0)
-                   | ((adc_value[4] > ADC_HRESHOLD_VALUE_OUT1) << 1)
-                   | ((adc_value[3] > ADC_HRESHOLD_VALUE_MID)  << 2)
-                   | ((adc_value[1] > ADC_HRESHOLD_VALUE_OUT1) << 3)
-                   | ((adc_value[0] > ADC_HRESHOLD_VALUE_OUT2) << 4);
+    static bool all_black;
+    static uint32_t black_since_ms;
 
-    if(obstacle_finish_flag == 1){
-        obstacle_finish_delta_ms = dwt_get_time_ms() -  obstacle_finish_start_ms;
-        if((obstacle_finish_delta_ms) < 2000){
-            detect_detect_lost = (detect_current == 0x00);
-        }else{
-            detect_detect_lost = 0;
+    if (SR04_TakeMeasurement(&distance) && !obstacle_flag && !car_stop_flag) {
+        if (distance >= 12U && distance <= 18U) {
+            if (++distance_cnt >= SR04_CONFIRM_COUNT) {
+                distance_cnt = 0;
+                obstacle_flag = true;
+                obstacle_start_ms = now;
+                pid_clear(&track_pid);
+            }
+        } else {
+            distance_cnt = 0;
         }
     }
 
-    if(detect_current == 0x1F){
-        /* 首次检测到全黑 → 启动计时 */
-        if(detect_all_black_ms == 0){
-            detect_all_black_ms = dwt_get_time_ms();
-        }
-        /* 全黑稳定持续 >= 消抖时间 → 视为有效, 累加并重置计时 */
-        if(dwt_get_time_ms() - detect_all_black_ms >= DETECT_ALL_BLACK_DEBOUNCE_MS){
-            move_stop_flag++;
-            detect_all_black_ms = dwt_get_time_ms();   // 防同一段黑线反复触发
-        }
-    }else{
-        detect_all_black_ms = 0;   // 跳变 → 立即复位
-        move_stop_flag = 0;
+    if (!stop_candidate || obstacle_flag || now - chassis_start_ms < STOP_START_GUARD_MS) {
+        all_black = false;
+    } else if (!all_black) {
+        all_black = true;
+        black_since_ms = now;
+    } else if (now - black_since_ms >= ALL_BLACK_STOP_MS) {
+        car_stop_flag = true;
     }
-    /* === 2. 偏差值查表 (O(1) 直接索引，替代 16 路 switch) ===
-     * val_table[detect_current] 即得偏差值
-     * 0 表示该传感器组合无效（查 result_table 对应标志位）
-     */
-    static const int8_t val_table[32] = {
-    /* 0x00  0x01  0x02  0x03  0x04  0x05  0x06  0x07 */
-         0,   -4,   -2,   -3,    0,    0,   -1,   -5,
-    /* 0x08  0x09  0x0A  0x0B  0x0C  0x0D  0x0E  0x0F */
-         2,    0,    0,    0,    1,    0,    0,   -6,
-    /* 0x10  0x11  0x12  0x13  0x14  0x15  0x16  0x17 */
-         4,    0,    0,    0,    0,    0,    0,    0,
-    /* 0x18  0x19  0x1A  0x1B  0x1C  0x1D  0x1E  0x1F */
-         3,    0,    0,    0,    5,    0,    6,   0,
-    };
-    /* 有效状态位图: bit i = 1 表示状态 i 有效 (0x04 值为 0 但有效) */
-    static const uint32_t valid_map = 0xD10191FE;
 
-    int8_t val = val_table[detect_current];
-    if ((valid_map >> detect_current) & 1) {
-        detect_value_current = val;
-    } else {
-        detect_value_current = detect_value_current_last;
+    if (car_stop_flag) {
+        left_speed = right_speed = 0;
+        Car_move(0);
+        return;
+    }
 
-    }
-}
-void obstacle_avoid(void){
-    pid_calculate(&track_pid, 0);
-    obstacle_turn1_delta_ms = dwt_get_time_ms() - obstacle_start_ms;/*记录转向1时间*/
-    if((obstacle_turn1_delta_ms < OBSTACLE_TURN1_DELTA) && obstacle_turn1_flag==0){
-        pid_calculate(&track_pid, 10);
-        obstacle_turn2_start_ms = dwt_get_time_ms();
-    }
-    else{
-        obstacle_turn1_flag = 1;
-        obstacle_turn2_delta_ms = dwt_get_time_ms() - obstacle_turn2_start_ms;
-        if((obstacle_turn2_delta_ms < OBSTACLE_TURN2_DELTA) && obstacle_turn2_flag == 0){
-            pid_calculate(&track_pid, -10);
-            obstacle_turn3_start_ms = dwt_get_time_ms();
-        }
-        else{
-            obstacle_turn2_flag = 1;
-            obstacle_turn3_delta_ms = dwt_get_time_ms() - obstacle_turn3_start_ms;
-            if((obstacle_turn3_delta_ms < OBSTACLE_TURN3_DELTA) && obstacle_turn3_flag == 0){
-                pid_calculate(&track_pid, 0);
-                obstacle_turn4_start_ms = dwt_get_time_ms();
-            }else
-            {
-                obstacle_turn3_flag = 1;
-                obstacle_turn4_delta_ms = dwt_get_time_ms() - obstacle_turn4_start_ms;
-                if(obstacle_turn4_delta_ms < OBSTACLE_TURN4_DELTA){
-                    pid_calculate(&track_pid, 0);
-                }
+    int8_t error = Track_Error(detect_current);
+    if (obstacle_flag) {
+        uint32_t elapsed = now - obstacle_start_ms;
+        if (elapsed < TURN1_MS) {
+            error = 10;
+        } else if (elapsed < TURN1_MS + TURN2_MS) {
+            error = -10;
+        } else {
+            error = 0;
+            if (elapsed >= TURN1_MS + TURN2_MS + STRAIGHT_MS && detect_current != 0) {
+                obstacle_flag = false;
+                obstacle_finish_flag = true;
+                obstacle_finish_ms = now;
             }
         }
+    } else if (obstacle_finish_flag) {
+        if (now - obstacle_finish_ms >= 2000U) {
+            obstacle_finish_flag = false;
+        } else if (detect_current == 0) {
+            Car_move(-45);
+            return;
+        }
     }
+
+    pid_calculate(&track_pid, error);
     left_speed = (int)(Basic_vel + track_pid.output);
     right_speed = (int)(Basic_vel - track_pid.output);
-    Car_direction_change(Basic_vel,left_speed,right_speed,(int)track_pid.output);
-
-    if((detect_current > 0)&&(obstacle_turn1_flag == 1 &&obstacle_turn2_flag == 1 && obstacle_turn3_flag == 1)){/*避障完成后寻到线,继续进行巡线*/
-        obstacle_flag = 0;
-        obstacle_finish_flag = 1;
-        obstacle_turn1_flag = 0;
-        obstacle_turn2_flag = 0;
-        obstacle_turn3_flag = 0;
-        obstacle_finish_start_ms = dwt_get_time_ms();
-
-    }
+    Car_direction_change(Basic_vel, left_speed, right_speed, (int)track_pid.output);
 }
 /* USER CODE END Application */
-

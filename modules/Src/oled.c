@@ -2,8 +2,15 @@
 
 #include "gpio.h"
 #include "oled.h"
-#include "dwt.h"
 #include "oled_font.h"
+
+/* 直接用周期差延时，32 位运算，允许高优先级寻迹任务随时抢占。 */
+static void oled_delay_us(uint32_t us)
+{
+    uint32_t start = DWT->CYCCNT;
+    uint32_t cycles = us * (SystemCoreClock / 1000000U);
+    while (DWT->CYCCNT - start < cycles) {}
+}
 
 /*引脚配置*/
 #define OLED_W_SCL(x)		HAL_GPIO_WritePin(OLED_SCL_GPIO_Port,OLED_SCL_Pin , (GPIO_PinState)(x))
@@ -14,12 +21,10 @@
 /*引脚初始化*/
 void OLED_I2C_Init(void)
 {
-    MX_GPIO_Init();
-
     OLED_W_SCL(1);
-    dwt_delay_us(1);
+    oled_delay_us(1);
     OLED_W_SDA(1);
-    dwt_delay_us(1);
+    oled_delay_us(1);
 }
 
 /**
@@ -30,14 +35,14 @@ void OLED_I2C_Init(void)
 void OLED_I2C_Start(void)
 {
     OLED_W_SDA(1);
-    dwt_delay_us(1);
+    oled_delay_us(1);
     OLED_W_SCL(1);
-    dwt_delay_us(1);
+    oled_delay_us(1);
     OLED_W_SDA(0);
-    dwt_delay_us(1);
+    oled_delay_us(1);
 
     OLED_W_SCL(0);
-    dwt_delay_us(1);
+    oled_delay_us(1);
 }
 
 /**
@@ -48,13 +53,13 @@ void OLED_I2C_Start(void)
 void OLED_I2C_Stop(void)
 {
     OLED_W_SDA(0);
-    dwt_delay_us(1);
+    oled_delay_us(1);
 
     OLED_W_SCL(1);
-    dwt_delay_us(1);
+    oled_delay_us(1);
 
     OLED_W_SDA(1);
-    dwt_delay_us(1);
+    oled_delay_us(1);
 }
 
 
@@ -71,20 +76,20 @@ void OLED_I2C_SendByte(uint8_t Byte)
     for (i = 0; i < 8; i++)
     {
         OLED_W_SDA(Byte & (0x80 >> i));
-        dwt_delay_us(1);
+        oled_delay_us(1);
 
         OLED_W_SCL(1);
-        dwt_delay_us(1);
+        oled_delay_us(1);
 
         OLED_W_SCL(0);
-        dwt_delay_us(1);
+        oled_delay_us(1);
 
     }
     OLED_W_SCL(1);	//额外的一个时钟，不处理应答信号
-    dwt_delay_us(1);
+    oled_delay_us(1);
 
     OLED_W_SCL(0);
-    dwt_delay_us(1);
+    oled_delay_us(1);
 
 }
 
@@ -136,14 +141,13 @@ void OLED_SetCursor(uint8_t Y, uint8_t X)
   */
 void OLED_Clear(void)
 {
-    uint8_t i, j;
-    for (j = 0; j < 8; j++)
-    {
-        OLED_SetCursor(j, 0);
-        for(i = 0; i < 128; i++)
-        {
-            OLED_WriteData(0x00);
-        }
+    for (uint8_t page = 0; page < 8; page++) {
+        OLED_SetCursor(page, 0);
+        OLED_I2C_Start();
+        OLED_I2C_SendByte(0x78);
+        OLED_I2C_SendByte(0x40);
+        for (unsigned i = 0; i < 128; i++) OLED_I2C_SendByte(0);
+        OLED_I2C_Stop();
     }
 }
 
@@ -156,16 +160,15 @@ void OLED_Clear(void)
   */
 void OLED_ShowChar(uint8_t Line, uint8_t Column, char Char)
 {
-    uint8_t i;
-    OLED_SetCursor((Line - 1) * 2, (Column - 1) * 8);		//设置光标位置在上半部分
-    for (i = 0; i < 8; i++)
-    {
-        OLED_WriteData(OLED_F8x16[Char - ' '][i]);			//显示上半部分内容
-    }
-    OLED_SetCursor((Line - 1) * 2 + 1, (Column - 1) * 8);	//设置光标位置在下半部分
-    for (i = 0; i < 8; i++)
-    {
-        OLED_WriteData(OLED_F8x16[Char - ' '][i + 8]);		//显示下半部分内容
+    if (Line < 1 || Line > 4 || Column < 1 || Column > 16 || Char < ' ' || Char > '~') return;
+    for (uint8_t half = 0; half < 2; half++) {
+        OLED_SetCursor((Line - 1) * 2 + half, (Column - 1) * 8);
+        OLED_I2C_Start();
+        OLED_I2C_SendByte(0x78);
+        OLED_I2C_SendByte(0x40);
+        for (unsigned i = 0; i < 8; i++)
+            OLED_I2C_SendByte(OLED_F8x16[Char - ' '][half * 8 + i]);
+        OLED_I2C_Stop();
     }
 }
 
@@ -294,13 +297,6 @@ void OLED_ShowBinNum(uint8_t Line, uint8_t Column, uint32_t Number, uint8_t Leng
   */
 void OLED_Init(void)
 {
-    uint32_t i, j;
-
-    for (i = 0; i < 1000; i++)			//上电延时
-    {
-        for (j = 0; j < 1000; j++);
-    }
-
     OLED_I2C_Init();			//端口初始化
 
     OLED_WriteCommand(0xAE);	//关闭显示

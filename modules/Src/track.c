@@ -1,117 +1,103 @@
 #include "track.h"
-#include "gpio.h"
-#include "led.h"
+#include "config.h"
+#include "adc.h"
+#include "tim.h"
 
-//// 全局变量定义（需放在.c文件中，或在.h中用extern声明）
-//volatile float track_status[1] = {0};
-//volatile float track_status_backup[1][20] = {0};
-//volatile uint32_t track_status_worse = 0;
-//volatile _track_state track_state;
-//
-///***************************************************
-//函数名: void track_check(void)
-//说明:    5路循迹传感器状态检测与逻辑处理
-//         1. 读取传感器状态并更新到位域
-//         2. 计算循迹偏差值并备份历史状态
-//         3. 根据传感器状态控制对应指示灯
-//参数:    无
-//返回:    无
-//备注:    黑线检测为1，白底为0；偏差值：左偏为负，右偏为正，中间为0
-//作者:    修改者
-//****************************************************/
-//void track_check(void)
-//{
-//    // 读取5路循迹传感器状态，更新到位域结构体
-//    track_state.track.bit1 = GPIOGetValue(PORT2, 11);    // XJ5状态
-//    track_state.track.bit2 = GPIOGetValue(PORT2, 8);    // XJ2状态
-//    track_state.track.bit3 = GPIOGetValue(PORT2, 7);    // XJ1（中间）状态
-//    track_state.track.bit4 = GPIOGetValue(PORT2, 9);   // XJ3状态
-//    track_state.track.bit5 = GPIOGetValue(PORT2, 10);   // XJ4状态
-//
-//    // 备份历史状态（保留最近20次值）
-//    for (uint16_t i = 19; i > 0; i--)
-//    {
-//        track_status_backup[0][i] = track_status_backup[0][i - 1];
-//    }
-//    track_status_backup[0][0] = track_status[0];  // 最新值存入备份首位置
-//
-//    // 更新track_state.state的值（将位域组合成一个字节）
-//    // 假设bit1是最左传感器，bit5是最右传感器
-//    track_state.state |= (track_state.track.bit1 & 0x01) << 0;  // bit1 -> 位0
-//    track_state.state |= (track_state.track.bit2 & 0x01) << 1;  // bit2 -> 位1
-//    track_state.state |= (track_state.track.bit3 & 0x01) << 2;  // bit3 -> 位2（中间）
-//    track_state.state |= (track_state.track.bit4 & 0x01) << 3;  // bit4 -> 位3
-//    track_state.state |= (track_state.track.bit5 & 0x01) << 4;  // bit5 -> 位4
-//
-//    // 根据传感器组合状态计算循迹偏差值
-//    switch (track_state.state)
-//    {
-//        case 0x01:  // 00001：仅XJ1检测到黑线（最左）
-//            track_status[0] = -4;
-//            track_status_worse /= 2;  // 状态正常，减少异常计数
-//            break;
-//        case 0x03:  // 00011：XJ1、XJ2检测到黑线
-//            track_status[0] = -3;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x02:  // 00010：仅XJ2检测到黑线
-//            track_status[0] = -2;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x07:  // 00111：XJ1、XJ2、XJ3检测到黑线（左到中）
-//            track_status[0] = -5;  // 宽范围左偏，取中间偏左值
-//            track_status_worse /= 2;
-//            break;
-//        case 0x0F:  // 01111：XJ1、XJ2、XJ3、XJ4检测到黑线（左到中右）
-//            track_status[0] = -6;  // 宽范围左偏，介于123和12之间
-//            track_status_worse /= 2;
-//            break;
-//        case 0x06:  // 00110：XJ2、XJ3检测到黑线
-//            track_status[0] = -1;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x04:  // 00100：仅XJ3检测到黑线（中间）
-//            track_status[0] = 0;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x0C:  // 01100：XJ3、XJ4检测到黑线
-//            track_status[0] = 1;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x08:  // 01000：仅XJ4检测到黑线
-//            track_status[0] = 2;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x1E:  // 11110：XJ2、XJ3、XJ4、XJ5检测到黑线（中左到右）
-//            track_status[0] = 6;  // 宽范围右偏，介于345和45之间
-//            track_status_worse /= 2;
-//            break;
-//        case 0x1C:  // 11100：XJ3、XJ4、XJ5检测到黑线（中到右）
-//            track_status[0] = 5;  // 宽范围右偏，取中间偏右值
-//            track_status_worse /= 2;
-//            break;
-//        case 0x18:  // 11000：XJ4、XJ5检测到黑线
-//            track_status[0] = 3;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x10:  // 10000：仅XJ5检测到黑线（最右）
-//            track_status[0] = 4;
-//            track_status_worse /= 2;
-//            break;
-//        case 0x1F:  // 11111：XJ1-XJ5全检测到黑线（全范围）
-//            track_status[0] = 10;  // 视为居中（如宽黑线）
-//            track_status_worse /= 2;
-//            break;
-//        case 0x00:  // 00000：无传感器检测到黑线（异常）
-//            track_status[0] = track_status_backup[0][0];  // 沿用历史值
-//            track_status_worse++;  // 增加异常计数
-//            break;
-//        default:    // 其他未定义状态（异常）
-//            track_status[0] = track_status_backup[0][0];  // 沿用历史值
-//            track_status_worse++;  // 增加异常计数
-//            break;
-//    }
-//
-//}
-//
+#define CHANNELS          5U
+#define FRAMES_PER_HALF   5U  // TIM3 每 100 us 触发一次，半缓冲每 500 us 完成
+#define HALF_SAMPLES      (CHANNELS * FRAMES_PER_HALF)
+#define STOP_BIT          (1U << 5)
 
+static volatile uint16_t samples[2 * HALF_SAMPLES] __attribute__((aligned(4)));
+static TaskHandle_t controller;
+static volatile uint16_t latest_adc[CHANNELS];
+static volatile bool adc_valid;
+
+void Track_EnableControl(TaskHandle_t chassis)
+{
+    controller = chassis;
+}
+
+bool Track_GetADC(uint16_t values[5])
+{
+    /* 只保护五个半字的复制，屏幕传输始终在临界区外。 */
+    taskENTER_CRITICAL();
+    bool valid = adc_valid;
+    for (unsigned i = 0; i < CHANNELS; i++) values[i] = latest_adc[i];
+    taskEXIT_CRITICAL();
+    return valid;
+}
+
+bool Track_Start(TaskHandle_t chassis)
+{
+    controller = chassis;
+    /* TIM3 和 TIM4 均为 1 MHz 计数、100 us 周期。起步前电机占空比为零。
+       让 TIM3 更新落在红外 PWM 高电平开始约 15 us 后，五路扫描约需 28 us。 */
+    taskENTER_CRITICAL();
+    __HAL_TIM_SET_COUNTER(&htim3, (__HAL_TIM_GET_COUNTER(&htim4) + 100U - 15U) % 100U);
+    taskEXIT_CRITICAL();
+    return HAL_ADC_Start_DMA(&hadc1, (uint32_t *)samples, 2 * HALF_SAMPLES) == HAL_OK;
+}
+
+/* 只读已完成半区的最新一帧。中断只做阈值判断，PID 和电机操作留给底盘任务。 */
+static void publish_frame(unsigned half)
+{
+    const volatile uint16_t *frame = &samples[(half + 1U) * HALF_SAMPLES - CHANNELS];
+    const uint16_t v[CHANNELS] = {frame[0], frame[1], frame[2], frame[3], frame[4]};
+    uint32_t mask = ((v[2] > BLACK_THRESHOLD) << 0)
+                  | ((v[4] > BLACK_THRESHOLD) << 1)
+                  | ((v[3] > BLACK_THRESHOLD) << 2)
+                  | ((v[1] > BLACK_THRESHOLD) << 3)
+                  | ((v[0] > BLACK_THRESHOLD) << 4);
+    if (mask == 0x1FU && v[0] > STOP_THRESHOLD && v[1] > STOP_THRESHOLD
+        && v[2] > STOP_THRESHOLD && v[3] > STOP_THRESHOLD && v[4] > STOP_THRESHOLD) {
+        mask |= STOP_BIT;
+    }
+
+    /* 中断若延迟到 DMA 已经绕回本半区，丢弃这帧。 */
+    uint32_t remaining = __HAL_DMA_GET_COUNTER(hadc1.DMA_Handle);
+    unsigned writing_half = (remaining > HALF_SAMPLES || remaining == 0U) ? 0U : 1U;
+    if (writing_half == half) return;
+
+    for (unsigned i = 0; i < CHANNELS; i++) latest_adc[i] = v[i];
+    adc_valid = true;
+    if (controller == NULL) return;
+
+    BaseType_t wake = pdFALSE;
+    xTaskNotifyFromISR(controller, mask, eSetValueWithOverwrite, &wake);
+    portYIELD_FROM_ISR(wake);
+}
+
+void HAL_ADC_ConvHalfCpltCallback(ADC_HandleTypeDef *adc)
+{
+    if (adc == &hadc1) publish_frame(0);
+}
+
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *adc)
+{
+    if (adc == &hadc1) publish_frame(1);
+}
+
+bool Track_WaitFrame(uint8_t *mask, bool *stop_candidate)
+{
+    uint32_t value;
+    /* 同一帧的低五位用于转向，第六位单独表示满足停车阈值。 */
+    if (xTaskNotifyWait(0, UINT32_MAX, &value, pdMS_TO_TICKS(5)) != pdTRUE) {
+        return false;
+    }
+    *mask = value & 0x1FU;
+    *stop_candidate = (value & STOP_BIT) != 0;
+    return true;
+}
+
+int8_t Track_Error(uint8_t mask)
+{
+    /* 保留原有探头权重，居中、全黑和未定义组合均输出 0。 */
+    static const int8_t error[32] = {
+         0, -4, -2, -3,  0,  0, -1, -5,
+         2,  0,  0,  0,  1,  0,  0, -6,
+         4,  0,  0,  0,  0,  0,  0,  0,
+         3,  0,  0,  0,  5,  0,  6,  0
+    };
+    return error[mask & 0x1FU];
+}
