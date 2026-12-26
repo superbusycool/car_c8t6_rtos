@@ -18,12 +18,14 @@ typedef enum {
 static volatile RelayState relay_state;  // 可在调试器中观察
 static Key_Info start_key;
 static volatile bool tx_ready;
-static uint32_t start_ms;
+static volatile bool rx_ready;
+static volatile bool handoff_requested;
 static uint32_t last_attempt_ms;
 static uint8_t attempts;
 static uint32_t rx_count;
 static uint8_t last_rx;
 static bool has_rx;
+static char radio_mode = '?';
 
 void Relay_GetDebug(RelayDebug *debug)
 {
@@ -34,6 +36,7 @@ void Relay_GetDebug(RelayDebug *debug)
     debug->last_rx = last_rx;
     debug->has_rx = has_rx;
     debug->state = states[relay_state];
+    debug->mode = radio_mode;
     debug->attempts = attempts;
     debug->error = NRF24L01_GetError();
     taskEXIT_CRITICAL();
@@ -55,54 +58,76 @@ static bool configure_link(bool transmit)
     const uint8_t address[NRF_ADDR_WIDTH] = {
         0xD0U + destination, 0x3A, 0xB1, 0x6C, 0x95
     };
-    return transmit ? TX_Mode(address) : RX_Mode(address);
+    bool ok = transmit ? TX_Mode(address) : RX_Mode(address);
+    radio_mode = ok ? (transmit ? 'T' : 'R') : '?';
+    return ok;
 }
 
 void Relay_WaitForStart(void)
 {
+    /* 1~4 号车都可用本车按键起步；2~4 号车还可用前车的无线指令起步。 */
+    uint32_t last_check_ms = 0;
+    bool radio_start = false;
+    uint8_t command;
+    Key_Init(&start_key);
+
     if (RELAY_CAR_ID == 1) {
-        /* 只在松键时自检，不要求模块在线才能起步。CE 保持低，不发包。 */
-        uint32_t last_check_ms = 0;
-        Key_Init(&start_key);
         relay_state = RELAY_WAITING;
-        do {
-            osDelay(1);
-            Key_State previous = start_key.state;
-            Key_Update(&start_key);
-            uint32_t now = HAL_GetTick();
-            if (!tx_ready && start_key.state == KEY_RELEASED && !start_key.raw_pressed
-                && now - last_check_ms >= 500U) {
-                last_check_ms = now;
-                tx_ready = NRF24L01_Init() && configure_link(true);
-            }
-            if (start_key.state == previous) continue;
+    } else {
+        /* 接收车先按原逻辑初始化接收，不依赖按键状态。 */
+        relay_state = RELAY_INIT;
+        rx_ready = NRF24L01_Init() && configure_link(false);
+        relay_state = rx_ready ? RELAY_WAITING : RELAY_INIT;
+    }
+
+    do {
+        osDelay(1);
+        Key_State previous = start_key.state;
+        Key_Update(&start_key);
+        uint32_t now = HAL_GetTick();
+
+        if (start_key.state != previous) {
             if (start_key.state == KEY_PRESSED || start_key.state == KEY_HOLD) {
                 HAL_GPIO_WritePin(LED_HL_GPIO_Port, LED_HL_Pin, GPIO_PIN_SET);
             } else if (start_key.state == KEY_JUST_RELEASED) {
                 HAL_GPIO_WritePin(LED_HL_GPIO_Port, LED_HL_Pin, GPIO_PIN_RESET);
             }
-        } while (start_key.state != KEY_HOLD);
-    } else {
-        relay_state = RELAY_INIT;
-        while (!NRF24L01_Init() || !configure_link(false)) {
-            osDelay(250);
         }
-        relay_state = RELAY_WAITING;
-        uint8_t command;
-        while (!receive_command(&command) || command != START_COMMAND) {
-            osDelay(1);
+
+        if (RELAY_CAR_ID == 1) {
+            /* 只在松键时自检，不要求模块在线才能起步。CE 保持低，不发包。 */
+            if (!tx_ready && start_key.state == KEY_RELEASED && !start_key.raw_pressed
+                && now - last_check_ms >= 500U) {
+                last_check_ms = now;
+                tx_ready = NRF24L01_Init() && configure_link(true);
+            }
+        } else if (rx_ready) {
+            if (receive_command(&command) && command == START_COMMAND) {
+                radio_start = true;
+            }
+        } else if (start_key.state == KEY_RELEASED && !start_key.raw_pressed
+                   && now - last_check_ms >= 500U) {
+            /* 模块不在线时仍可按键起步，按住按键期间不重试以免打断计时。 */
+            last_check_ms = now;
+            rx_ready = NRF24L01_Init() && configure_link(false);
+            relay_state = rx_ready ? RELAY_WAITING : RELAY_INIT;
         }
-    }
+    } while (!(start_key.state == KEY_HOLD &&
+               (RELAY_CAR_ID == 1 || COURSE_ALLOW_LOCAL_START)) && !radio_start);
 
     /* 起步后不再等待指令。接收车保留 RX，让模块自动应答前车的重发包。 */
-    start_ms = HAL_GetTick();
     relay_state = RELAY_RUNNING;
+}
+
+void Relay_RequestHandoff(void)
+{
+    handoff_requested = true;
 }
 
 void Relay_Update(void)
 {
     /* 获准起步后、切换 TX 前继续读包，重复包只计数，不重置起步时间。 */
-    if (RELAY_CAR_ID != 1 && !tx_ready) {
+    if (RELAY_CAR_ID != 1 && rx_ready && !tx_ready) {
         uint8_t command;
         receive_command(&command);
     }
@@ -110,7 +135,7 @@ void Relay_Update(void)
 
     uint32_t now = HAL_GetTick();
     if (relay_state == RELAY_RUNNING) {
-        if (now - start_ms < RELAY_DELAY_MS) return;
+        if (!handoff_requested) return;
         relay_state = RELAY_SENDING;
     } else if (relay_state != RELAY_SENDING || now - last_attempt_ms < RETRY_MS) {
         return;
@@ -118,9 +143,9 @@ void Relay_Update(void)
 
     last_attempt_ms = now;
     attempts++;
-    /* 头车交棒时重新配置，防止自检后模块单独掉电。 */
+    /* 按键起步或接收后模块可能尚未初始化或单独掉电，发包前重新初始化并切到发射。 */
     if (!tx_ready || (RELAY_CAR_ID == 1 && attempts == 1)) {
-        tx_ready = (RELAY_CAR_ID != 1 || NRF24L01_Init()) && configure_link(true);
+        tx_ready = NRF24L01_Init() && configure_link(true);
     }
     if (tx_ready && NRF24L01_TxPacket(START_COMMAND)) {
         relay_state = RELAY_DONE;

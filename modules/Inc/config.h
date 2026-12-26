@@ -7,25 +7,18 @@
 
 /* 四车接力：烧录时只改车号 1、2、3、4，也可通过编译器 -D 指定。 */
 #ifndef RELAY_CAR_ID
-#define RELAY_CAR_ID 1
+#define RELAY_CAR_ID 4
 #endif
 #if RELAY_CAR_ID < 1 || RELAY_CAR_ID > 4
 #error "RELAY_CAR_ID must be 1, 2, 3 or 4"
 #endif
 
-/* 从本车获准起步开始计时，1~3 号车到时通知下一辆。 */
-#define RELAY_DELAY_MS 5000U
-
-/* 寻迹和停车独立判定，五路都超过停车阈值才开始确认。 */
+/* 赛道参数集中在 course_config.h；保留现场已标定的 ADC 阈值。 */
 #define BLACK_THRESHOLD       1600U
 #define STOP_THRESHOLD        1800U
-#define STOP_START_GUARD_MS   3000U
-#define ALL_BLACK_STOP_MS      200U
-#if BLACK_THRESHOLD > STOP_THRESHOLD || STOP_THRESHOLD >= 4095U || ALL_BLACK_STOP_MS == 0
-#error "Check tracking and stop thresholds or stop duration"
-#endif
+#include "course_config.h"
 
-/* 1 号车起步键，PC14 低电平有效。长按时间从最后一次变低算起。 */
+/* 起步键，1~4 号车通用，PC14 低电平有效。长按时间从最后一次变低算起。 */
 #define KEY_DEBOUNCE_MS  30U
 #define KEY_HOLD_MS     500U
 #if KEY_DEBOUNCE_MS == 0 || KEY_HOLD_MS < KEY_DEBOUNCE_MS

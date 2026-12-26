@@ -30,6 +30,7 @@
 #include "tim.h"
 #include "adc.h"
 #include "track.h"
+#include "course.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -124,18 +125,11 @@ void MX_FREERTOS_Init(void) {
 }
 
 /* USER CODE BEGIN Header_Start_sensor */
-static const float Basic_vel = 45.0f;
 PID_HandleTypeDef track_pid;
 static uint8_t detect_current;
-static uint16_t distance;
-static uint8_t distance_cnt;
-static uint32_t obstacle_start_ms, obstacle_finish_ms, chassis_start_ms;
-static bool obstacle_flag, obstacle_finish_flag, car_stop_flag;
 static bool stop_candidate, adc_started;
-
-#define TURN1_MS         400U
-#define TURN2_MS        1200U
-#define STRAIGHT_MS     1600U
+static Course course;
+static bool course_started;
 
 volatile int left_speed, right_speed;
 volatile uint32_t track_period_us, track_process_us, track_max_period_us;
@@ -146,49 +140,69 @@ static void update_chassis(uint32_t now);
 static void Start_display(void const *argument)
 {
     (void)argument;
-    static const uint8_t lines[5] = {1, 1, 2, 2, 3};
-    static const uint8_t columns[5] = {4, 12, 4, 12, 4};
-    uint16_t last[5] = {0xffff, 0xffff, 0xffff, 0xffff, 0xffff};
+    /* 屏幕数字顺序严格对应车头看过去的左→右：A2,A4,A3,A1,A0。 */
+    static const uint8_t channels[5] = {2, 4, 3, 1, 0};
+    static const uint8_t lines[5] = {2, 2, 2, 3, 3};
+    static const uint8_t columns[5] = {1, 6, 11, 1, 6};
     uint16_t values[5];
+    uint16_t last[5] = {0xffff, 0xffff, 0xffff, 0xffff, 0xffff};
+    char previous[4][17] = {{0}};
     osDelay(100);
     OLED_Init();
-    OLED_ShowString(1, 1, "A0:---- A1:----");
-    OLED_ShowString(2, 1, "A2:---- A3:----");
-    OLED_ShowString(3, 1, "A4:---- C0 E0 S0");
-    OLED_ShowString(4, 1, "R:-- N0000 I T00");
-    RelayDebug last_radio = {0};
-    bool radio_shown = false;
-    bool last_stop = false;
     for (;;) {
+        RelayDebug radio;
+        Relay_GetDebug(&radio);
+        taskENTER_CRITICAL();
+        const char *mission = course_started && course.searching ? "SEEK " :
+                              Course_StateName(course_started ? course.state : COURSE_WAIT);
+        uint8_t bays = course.bays;
+        uint8_t fault = track_adc_fault ? COURSE_ADC_FAULT : course.fault;
+        uint32_t count = course.line_count;
+        taskEXIT_CRITICAL();
+
+        char row1[] = "C0 ?X I E0 WAIT ";
+        row1[1] = '0' + radio.car_id;
+        row1[3] = radio.mode;
+        row1[6] = radio.state;
+        row1[9] = '0' + radio.error;
+        for (unsigned i = 0; i < 5; i++) row1[11 + i] = mission[i];
+        char row3[] = " K000";
+        unsigned shown_count = count < 999U ? count : 999U;
+        row3[2] = '0' + shown_count / 100U;
+        row3[3] = '0' + shown_count / 10U % 10U;
+        row3[4] = '0' + shown_count % 10U;
+        char row4[] = "B0 R-- T00 F0";
+        static const char hex[] = "0123456789ABCDEF";
+        row4[1] = '0' + bays;
+        if (radio.has_rx) {
+            row4[4] = hex[radio.last_rx >> 4];
+            row4[5] = hex[radio.last_rx & 15U];
+        }
+        row4[8] = '0' + radio.attempts / 10U;
+        row4[9] = '0' + radio.attempts % 10U;
+        row4[12] = '0' + fault;
+        /* 只更新变化的字符，OLED操作不放进临界区。 */
+        const char *rows[] = {row1, row3, row4};
+        const uint8_t screen_lines[] = {1, 3, 4};
+        const uint8_t screen_columns[] = {1, 10, 1};
+        for (unsigned r = 0; r < 3; r++) {
+            for (unsigned col = 0; rows[r][col]; col++) {
+                if (previous[r][col] != rows[r][col]) {
+                    OLED_ShowChar(screen_lines[r], screen_columns[r] + col, rows[r][col]);
+                    previous[r][col] = rows[r][col];
+                }
+            }
+            osDelay(1);
+        }
         if (Track_GetADC(values)) {
             for (unsigned i = 0; i < 5; i++) {
-                if (values[i] != last[i]) {
-                    OLED_ShowNum(lines[i], columns[i], values[i], 4);
-                    last[i] = values[i];
+                uint16_t value = values[channels[i]];
+                if (last[i] != value) {
+                    OLED_ShowNum(lines[i], columns[i], value, 4);
+                    last[i] = value;
                 }
                 osDelay(1);
             }
-        }
-        RelayDebug radio;
-        Relay_GetDebug(&radio);
-        if (!radio_shown || radio.car_id != last_radio.car_id)
-            OLED_ShowNum(3, 10, radio.car_id, 1);
-        if (!radio_shown || radio.error != last_radio.error)
-            OLED_ShowNum(3, 13, radio.error, 1);
-        if (radio.has_rx && (!last_radio.has_rx || radio.last_rx != last_radio.last_rx))
-            OLED_ShowHexNum(4, 3, radio.last_rx, 2);
-        if (!radio_shown || radio.rx_count != last_radio.rx_count)
-            OLED_ShowNum(4, 7, radio.rx_count < 9999U ? radio.rx_count : 9999U, 4);
-        if (!radio_shown || radio.state != last_radio.state)
-            OLED_ShowChar(4, 12, radio.state);
-        if (!radio_shown || radio.attempts != last_radio.attempts)
-            OLED_ShowNum(4, 15, radio.attempts, 2);
-        last_radio = radio;
-        radio_shown = true;
-        bool stopped = car_stop_flag || track_adc_fault;
-        if (stopped != last_stop) {
-            OLED_ShowNum(3, 16, stopped, 1);
-            last_stop = stopped;
         }
         osDelay(200);
     }
@@ -207,7 +221,7 @@ __weak void Start_sensor(void const *argument)
 #endif
     for (;;) {
         Relay_Update();
-        SR04_Update();
+        /* 本赛道无障碍物，自动避障会干扰出入库，因此不触发测距。 */
 #ifdef USE_PLAYMUSIC
         Music_Play_Update();
 #endif
@@ -230,7 +244,8 @@ __weak void Start_chassis(void const *argument)
     while (osSignalWait(START_CHASSIS_SIGNAL, osWaitForever).status != osEventSignal) {
     }
 
-    chassis_start_ms = HAL_GetTick();
+    Course_Init(&course, RELAY_CAR_ID, HAL_GetTick());
+    course_started = true;
     uint32_t previous = 0;
     const uint32_t cycles_per_us = SystemCoreClock / 1000000U;
     if (adc_started) {
@@ -248,6 +263,7 @@ __weak void Start_chassis(void const *argument)
     }
     /* ADC 启动失败或约 5 ms 没有新数据，停车锁定。 */
     track_adc_fault = true;
+    Course_Fail(&course, COURSE_ADC_FAULT, HAL_GetTick());
     left_speed = right_speed = 0;
     Car_move(0);
     HAL_ADC_Stop_DMA(&hadc1);
@@ -258,64 +274,21 @@ __weak void Start_chassis(void const *argument)
 /* USER CODE BEGIN Application */
 static void update_chassis(uint32_t now)
 {
-    static bool all_black;
-    static uint32_t black_since_ms;
-
-    if (SR04_TakeMeasurement(&distance) && !obstacle_flag && !car_stop_flag) {
-        if (distance >= 12U && distance <= 18U) {
-            if (++distance_cnt >= SR04_CONFIRM_COUNT) {
-                distance_cnt = 0;
-                obstacle_flag = true;
-                obstacle_start_ms = now;
-                pid_clear(&track_pid);
-            }
-        } else {
-            distance_cnt = 0;
-        }
+    CourseState previous_state = course.state;
+    CourseOutput out = Course_Update(&course, detect_current, now);
+    if (out.handoff) Relay_RequestHandoff();
+    if (previous_state != course.state || !out.follow) pid_clear(&track_pid);
+    left_speed = out.left;
+    right_speed = out.right;
+    if (out.follow) {
+        pid_calculate(&track_pid, out.error);
+        /* 普通寻迹允许内轮降到零，避免反复换向拖慢车身。 */
+        int correction = (int)track_pid.output;
+        if (correction > right_speed) correction = right_speed;
+        if (correction < -left_speed) correction = -left_speed;
+        left_speed += correction;
+        right_speed -= correction;
     }
-
-    if (!stop_candidate || obstacle_flag || now - chassis_start_ms < STOP_START_GUARD_MS) {
-        all_black = false;
-    } else if (!all_black) {
-        all_black = true;
-        black_since_ms = now;
-    } else if (now - black_since_ms >= ALL_BLACK_STOP_MS) {
-        car_stop_flag = true;
-    }
-
-    if (car_stop_flag) {
-        left_speed = right_speed = 0;
-        Car_move(0);
-        return;
-    }
-
-    int8_t error = Track_Error(detect_current);
-    if (obstacle_flag) {
-        uint32_t elapsed = now - obstacle_start_ms;
-        if (elapsed < TURN1_MS) {
-            error = 10;
-        } else if (elapsed < TURN1_MS + TURN2_MS) {
-            error = -10;
-        } else {
-            error = 0;
-            if (elapsed >= TURN1_MS + TURN2_MS + STRAIGHT_MS && detect_current != 0) {
-                obstacle_flag = false;
-                obstacle_finish_flag = true;
-                obstacle_finish_ms = now;
-            }
-        }
-    } else if (obstacle_finish_flag) {
-        if (now - obstacle_finish_ms >= 2000U) {
-            obstacle_finish_flag = false;
-        } else if (detect_current == 0) {
-            Car_move(-45);
-            return;
-        }
-    }
-
-    pid_calculate(&track_pid, error);
-    left_speed = (int)(Basic_vel + track_pid.output);
-    right_speed = (int)(Basic_vel - track_pid.output);
-    Car_direction_change(Basic_vel, left_speed, right_speed, (int)track_pid.output);
+    Car_direction_change(0, left_speed, right_speed, (left_speed - right_speed) / 2);
 }
 /* USER CODE END Application */
