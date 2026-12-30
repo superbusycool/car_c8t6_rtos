@@ -7,7 +7,7 @@
 
 /* 四车接力：烧录时只改车号 1、2、3、4，也可通过编译器 -D 指定。 */
 #ifndef RELAY_CAR_ID
-#define RELAY_CAR_ID 4
+#define RELAY_CAR_ID 1
 #endif
 #if RELAY_CAR_ID < 1 || RELAY_CAR_ID > 4
 #error "RELAY_CAR_ID must be 1, 2, 3 or 4"
@@ -15,7 +15,7 @@
 
 /* 赛道参数集中在 course_config.h；保留现场已标定的 ADC 阈值。 */
 #define BLACK_THRESHOLD       1600U
-#define STOP_THRESHOLD        1800U
+#define STOP_THRESHOLD        1850U
 #include "course_config.h"
 
 /* 起步键，1~4 号车通用，PC14 低电平有效。长按时间从最后一次变低算起。 */

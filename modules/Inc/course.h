@@ -10,17 +10,21 @@ typedef enum {
 typedef enum {
     COURSE_NO_FAULT, COURSE_EXIT_TIMEOUT, COURSE_TURN_TIMEOUT,
     COURSE_START_TIMEOUT, COURSE_LAP_TIMEOUT, COURSE_BAYS_TIMEOUT,
-    COURSE_LINE_LOST, COURSE_ADC_FAULT
+    COURSE_LINE_LOST, COURSE_ADC_FAULT, /* COURSE_BAY_CONFLICT (F8) */
 } CourseFault;
 typedef struct {
     CourseState state;
     CourseFault fault;
     uint32_t since, lap_since, last_line, mark_since, clear_since, last_event;
     uint8_t car, bays, mark;
+    // uint8_t finish_count; // 本次运行已确认的独立全黑线次数
     uint32_t line_count;  // 已确认横线/分支事件，非控制循环次数
     uint32_t recovery_since;
     bool searching;
-    bool armed, clearing, timing_mark, have_event, turn_left_line, turn_wide;
+    bool exit_match, exit_right_seen;
+    uint32_t bay_inner_since;
+    bool bay_inner_black;
+    bool armed, clearing, timing_mark, have_event;
     int8_t last_error;
 } Course;
 typedef struct {

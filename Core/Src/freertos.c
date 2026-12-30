@@ -157,7 +157,7 @@ static void Start_display(void const *argument)
                               Course_StateName(course_started ? course.state : COURSE_WAIT);
         uint8_t bays = course.bays;
         uint8_t fault = track_adc_fault ? COURSE_ADC_FAULT : course.fault;
-        uint32_t count = course.line_count;
+        // uint8_t finish_count = course.finish_count;
         taskEXIT_CRITICAL();
 
         char row1[] = "C0 ?X I E0 WAIT ";
@@ -166,12 +166,14 @@ static void Start_display(void const *argument)
         row1[6] = radio.state;
         row1[9] = '0' + radio.error;
         for (unsigned i = 0; i < 5; i++) row1[11 + i] = mission[i];
-        char row3[] = " K000";
-        unsigned shown_count = count < 999U ? count : 999U;
-        row3[2] = '0' + shown_count / 100U;
-        row3[3] = '0' + shown_count / 10U % 10U;
-        row3[4] = '0' + shown_count % 10U;
-        char row4[] = "B0 R-- T00 F0";
+        /* 全黑计数停用，清空原 B000 显示区，保留第四行库线计数。
+        char row3[] = " B000";
+        row3[2] = '0' + finish_count / 100U;
+        row3[3] = '0' + finish_count / 10U % 10U;
+        row3[4] = '0' + finish_count % 10U;
+        */
+        char row3[] = "     ";
+        char row4[] = "G0 R-- T00 F0";
         static const char hex[] = "0123456789ABCDEF";
         row4[1] = '0' + bays;
         if (radio.has_rx) {
