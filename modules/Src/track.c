@@ -4,7 +4,7 @@
 #include "tim.h"
 
 #define CHANNELS          5U
-#define FRAMES_PER_HALF   5U  // TIM3 每 100 us 触发一次，半缓冲每 500 us 完成
+#define FRAMES_PER_HALF   2U  // TIM3 每 100 us 触发一次，半缓冲每 200 us 完成
 #define HALF_SAMPLES      (CHANNELS * FRAMES_PER_HALF)
 #define STOP_BIT          (1U << 5)
 

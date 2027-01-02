@@ -157,32 +157,42 @@ static void Start_display(void const *argument)
                               Course_StateName(course_started ? course.state : COURSE_WAIT);
         uint8_t bays = course.bays;
         uint8_t fault = track_adc_fault ? COURSE_ADC_FAULT : course.fault;
-        // uint8_t finish_count = course.finish_count;
+        bool start_seen = course.start_seen;
+        bool finish_seen = course.finish_seen;
+        uint32_t exit_ms = course_started ? course.exit_line_ms : UINT32_MAX;
         taskEXIT_CRITICAL();
 
         char row1[] = "C0 ?X I E0 WAIT ";
         row1[1] = '0' + radio.car_id;
         row1[3] = radio.mode;
-        row1[6] = radio.state;
+        if (fault != COURSE_NO_FAULT) {
+            row1[6] = 'F';
+            row1[7] = '0' + fault;
+        } else {
+            row1[6] = radio.state;
+        }
         row1[9] = '0' + radio.error;
         for (unsigned i = 0; i < 5; i++) row1[11 + i] = mission[i];
-        /* 全黑计数停用，清空原 B000 显示区，保留第四行库线计数。
-        char row3[] = " B000";
-        row3[2] = '0' + finish_count / 100U;
-        row3[3] = '0' + finish_count / 10U % 10U;
-        row3[4] = '0' + finish_count % 10U;
-        */
-        char row3[] = "     ";
-        char row4[] = "G0 R-- T00 F0";
+        char row3[] = " S0 F0";
+        row3[2] = '0' + start_seen;
+        row3[5] = '0' + finish_seen;
+        char row4[] = "G0R--T00F0 -----";
         static const char hex[] = "0123456789ABCDEF";
         row4[1] = '0' + bays;
         if (radio.has_rx) {
-            row4[4] = hex[radio.last_rx >> 4];
-            row4[5] = hex[radio.last_rx & 15U];
+            row4[3] = hex[radio.last_rx >> 4];
+            row4[4] = hex[radio.last_rx & 15U];
         }
-        row4[8] = '0' + radio.attempts / 10U;
-        row4[9] = '0' + radio.attempts % 10U;
-        row4[12] = '0' + fault;
+        row4[6] = '0' + radio.attempts / 10U;
+        row4[7] = '0' + radio.attempts % 10U;
+        row4[9] = '0' + fault;
+        row4[11] = radio.start_source;
+        if (exit_ms != UINT32_MAX) {
+            for (int col = 15; col >= 12; --col) {
+                row4[col] = '0' + exit_ms % 10U;
+                exit_ms /= 10U;
+            }
+        }
         /* 只更新变化的字符，OLED操作不放进临界区。 */
         const char *rows[] = {row1, row3, row4};
         const uint8_t screen_lines[] = {1, 3, 4};
@@ -277,8 +287,7 @@ __weak void Start_chassis(void const *argument)
 static void update_chassis(uint32_t now)
 {
     CourseState previous_state = course.state;
-    CourseOutput out = Course_Update(&course, detect_current, now);
-    if (out.handoff) Relay_RequestHandoff();
+    CourseOutput out = Course_Update(&course, detect_current, now, Relay_IsReleased());
     if (previous_state != course.state || !out.follow) pid_clear(&track_pid);
     left_speed = out.left;
     right_speed = out.right;
@@ -292,5 +301,7 @@ static void update_chassis(uint32_t now)
         right_speed -= correction;
     }
     Car_direction_change(0, left_speed, right_speed, (left_speed - right_speed) / 2);
+    if (out.dispatch_next) Relay_DispatchNext();
+    if (out.release_next) Relay_ReleaseNext();
 }
 /* USER CODE END Application */
